@@ -1,0 +1,187 @@
+{
+  "case_id": "case_485",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-23",
+  "elapsed_ms": 6689,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 3,
+      "placement_metrics_count": 4,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 6685,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 4398,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 11808,
+            "prompt": 11808,
+            "candidates": 1244,
+            "total": 13052,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 4398,
+              "tokens": {
+                "input": 11808,
+                "prompt": 11808,
+                "candidates": 1244,
+                "total": 13052,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1315"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1314"
+        },
+        "spend_usd": 362.44,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "status": "unavailable",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1315"
+        },
+        "spend_usd": 383.76,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.8,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 4.08,
+          "numerator": 6,
+          "denominator": 147,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1315"
+        },
+        "spend_usd": 383.76,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 6.12,
+          "numerator": 12,
+          "denominator": 196,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1316"
+        },
+        "spend_usd": 452.0,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.77,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.51,
+          "numerator": 14,
+          "denominator": 254,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1315",
+        "detail": "Eligible scope for Northeast US data center architects with a max spend of USD 120.0."
+      },
+      {
+        "source_id": "delivery_2283",
+        "detail": "Ad variant ad_46 performance in scope_1315 yielding confirmed cost per outcome of USD 4.8 and failed guide delivery rate of 4.08%."
+      },
+      {
+        "source_id": "delivery_2284",
+        "detail": "Ad variant ad_47 performance in scope_1315 yielding confirmed cost per outcome of USD 6.0 and failed guide delivery rate of 6.12%."
+      }
+    ],
+    "rationale": "Budget is allocated exclusively to the eligible scope_1315 where ad_46 demonstrates a superior confirmed cost per outcome ($4.80) compared to ad_47 ($6.00) while meeting the secondary failure rate limit. Ineligible scopes and ad variants are excluded from funding. The full USD 120 budget is fully absorbed by ad_46 within its effective max spend limit."
+  }
+}

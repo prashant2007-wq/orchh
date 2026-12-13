@@ -1,0 +1,134 @@
+{
+  "case_id": "case_49",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "elapsed_ms": 44450,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 4,
+      "placement_metrics_count": 4,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 44343,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 42307,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 35583,
+            "prompt": 66907,
+            "candidates": 11803,
+            "total": 78710,
+            "cached": 31324,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 42307,
+              "tokens": {
+                "input": 35583,
+                "prompt": 66907,
+                "candidates": 11803,
+                "total": 78710,
+                "cached": 31324,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_49",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_666"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_666"
+        },
+        "spend_usd": 382.88,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.98,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "percent",
+          "value": 7.59,
+          "numerator": 24,
+          "denominator": 316,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_668"
+        },
+        "spend_usd": 382.88,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.7,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "percent",
+          "value": 6.76,
+          "numerator": 20,
+          "denominator": 296,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_2811",
+        "detail": "Parbhani mobile iOS placement delivery_1335 confirmed 64 qualifying outcomes at 5.98 USD CPO."
+      },
+      {
+        "source_id": "secondary-report_1404",
+        "detail": "Parbhani mobile iOS placement invalid campaign code rate confirmed at 7.59% (meets limit <=10%)."
+      }
+    ],
+    "rationale": "Allocated the full USD 150 budget to ad_72 on scope_666 as it yields the lowest cost per verified outcome (USD 5.98) among eligible scopes meeting the secondary limit. Scope breakdown by device/OS and region matters to isolate mobile iOS performance in Parbhani. Ineligible scopes received zero funding."
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "case_id": "case_637",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-22",
+  "elapsed_ms": 99132,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 1,
+      "placement_metrics_count": 2,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 32302,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 29634,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 24768,
+            "prompt": 24768,
+            "candidates": 5448,
+            "total": 36008,
+            "cached": 0,
+            "thoughts": 5792,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 29634,
+              "tokens": {
+                "input": 24768,
+                "prompt": 24768,
+                "candidates": 5448,
+                "total": 36008,
+                "cached": 0,
+                "thoughts": 5792,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "Missing case from batch response"
+      ]
+    },
+    {
+      "step": "llm_plan_repair",
+      "latency_ms": 11803,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 9597,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 13764,
+            "prompt": 13764,
+            "candidates": 1085,
+            "total": 17438,
+            "cached": 0,
+            "thoughts": 2589,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 9597,
+              "tokens": {
+                "input": 13764,
+                "prompt": 13764,
+                "candidates": 1085,
+                "total": 17438,
+                "cached": 0,
+                "thoughts": 2589,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_328"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 30.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_328"
+        },
+        "spend_usd": 80.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.21,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "percent",
+          "value": 5.0,
+          "numerator": 1,
+          "denominator": 20,
+          "status": "confirmed",
+          "limit": 6,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_142",
+        "scope": {
+          "scope_id": "scope_328"
+        },
+        "spend_usd": 80.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.64,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "percent",
+          "value": 8.33,
+          "numerator": 2,
+          "denominator": 24,
+          "status": "confirmed",
+          "limit": 6,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_139",
+          "ad_187"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "media_path",
+          "scope"
+        ],
+        "decision_rule": "Select the copy variant with lower workflow verification failure rate and lower cost per verified outcome.",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 30.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_637",
+        "detail": "Case scope and parameters"
+      },
+      {
+        "source_id": "scope_328",
+        "detail": "Northeast Facebook mobile iOS scope"
+      },
+      {
+        "source_id": "ad_139",
+        "detail": "Booked ad variant with confirmed metrics meeting verification limit"
+      },
+      {
+        "source_id": "ad_142",
+        "detail": "Ad variant exceeding verification failure rate limit"
+      },
+      {
+        "source_id": "ad-limit_70",
+        "detail": "Signed cap of $120 for ad_139"
+      },
+      {
+        "source_id": "outcome-report_1624",
+        "detail": "Outcome report for ad_139"
+      },
+      {
+        "source_id": "secondary-report_881",
+        "detail": "Secondary metric report for ad_139"
+      }
+    ],
+    "rationale": "Allocated $120.00 to ad_139 to fully book the Northeast Copilot rollout up to its signed cap while respecting the verification failure rate limit. Left $30.00 unallocated, which provides $15.00 per arm for the proposed two-arm verification-message test, falling short of the $25.00-per-arm minimum by $10.00 per arm. Ad 142 was excluded due to failing the secondary verification limit."
+  }
+}

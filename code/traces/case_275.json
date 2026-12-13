@@ -1,0 +1,168 @@
+{
+  "case_id": "case_275",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "elapsed_ms": 84109,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 84059,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 81893,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 32941,
+            "prompt": 32941,
+            "candidates": 15100,
+            "total": 59392,
+            "cached": 0,
+            "thoughts": 11351,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 81893,
+              "tokens": {
+                "input": 32941,
+                "prompt": 32941,
+                "candidates": 15100,
+                "total": 59392,
+                "cached": 0,
+                "thoughts": 11351,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_275",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_257"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 25.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_257"
+        },
+        "spend_usd": 120.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 33.33,
+          "numerator": 6,
+          "denominator": 18,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_257"
+        },
+        "spend_usd": 120.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.32,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 13.64,
+          "numerator": 3,
+          "denominator": 22,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_258"
+        },
+        "spend_usd": 115.0,
+        "qualifying_outcomes": 25,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.6,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 3.85,
+          "numerator": 1,
+          "denominator": 26,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "still-image ad visual and copy",
+        "reference": "ad_77",
+        "proposed_change": "Borrow Ford Pro UK's award credibility badge and clear primary call-to-action framing in a new still image for Greater London",
+        "reason": "Highlights van accolades and clear engagement hooks to improve conversion for small-fleet buyers.",
+        "source_id": "ad_77"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_1496",
+        "detail": "Confirmed outcomes for ad_76 on scope_257"
+      },
+      {
+        "source_id": "secondary-report_817",
+        "detail": "Confirmed secondary metric for ad_76 on scope_257"
+      }
+    ],
+    "rationale": "Allocated 130.0 USD (effective max spend) to ad_76 on scope_257, which satisfies the no-show limit and offers strong cost efficiency. Ad_75 is excluded due to failing the secondary limit. The remaining 25.0 USD is left unallocated."
+  }
+}

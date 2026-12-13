@@ -1,0 +1,255 @@
+{
+  "case_id": "case_316",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "elapsed_ms": 96578,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 4,
+      "placement_metrics_count": 4,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 43732,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 4,
+            "totalErrors": 1,
+            "totalLatencyMs": 6863,
+            "errorsByType": {
+              "Error": 1
+            }
+          },
+          "tokens": {
+            "input": 12137,
+            "prompt": 23459,
+            "candidates": 106,
+            "total": 24085,
+            "cached": 11322,
+            "thoughts": 520,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 4,
+              "totalErrors": 1,
+              "totalLatencyMs": 6863,
+              "tokens": {
+                "input": 12137,
+                "prompt": 23459,
+                "candidates": 106,
+                "total": 24085,
+                "cached": 11322,
+                "thoughts": 520,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "Missing case from batch response"
+      ]
+    },
+    {
+      "step": "llm_plan_repair",
+      "latency_ms": 7329,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 5227,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 11927,
+            "prompt": 11927,
+            "candidates": 1442,
+            "total": 13369,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 5227,
+              "tokens": {
+                "input": 11927,
+                "prompt": 11927,
+                "candidates": 1442,
+                "total": 13369,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_843"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_840"
+        },
+        "spend_usd": 269.55,
+        "qualifying_outcomes": 115,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.34,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 6.35,
+          "numerator": 20,
+          "denominator": 315,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_841"
+        },
+        "spend_usd": 269.55,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.59,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.56,
+          "numerator": 25,
+          "denominator": 450,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_842"
+        },
+        "spend_usd": 269.55,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.77,
+          "numerator": 27,
+          "denominator": 468,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_843"
+        },
+        "spend_usd": 269.55,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.57,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.0,
+          "numerator": 25,
+          "denominator": 500,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_316",
+        "detail": "Campaign case ID evaluated."
+      },
+      {
+        "source_id": "scope_840",
+        "detail": "US mobile scope with effective max spend USD 0.0."
+      },
+      {
+        "source_id": "scope_841",
+        "detail": "US desktop scope with effective max spend USD 140.0."
+      },
+      {
+        "source_id": "scope_842",
+        "detail": "Canada mobile scope marked ineligible (eligible: 0)."
+      },
+      {
+        "source_id": "scope_843",
+        "detail": "Canada desktop scope with eligible 1 and effective max spend USD 140.0."
+      },
+      {
+        "source_id": "delivery_1604",
+        "detail": "Placement metrics for ad_24 on scope_840."
+      },
+      {
+        "source_id": "delivery_1605",
+        "detail": "Placement metrics for ad_24 on scope_841."
+      },
+      {
+        "source_id": "delivery_1606",
+        "detail": "Placement metrics for ad_25 on scope_842."
+      },
+      {
+        "source_id": "delivery_1607",
+        "detail": "Placement metrics for ad_25 on scope_843."
+      }
+    ],
+    "rationale": "The full USD 140 budget is allocated to scope_843 with ad_25, which delivers the most efficient qualified cost per outcome among eligible scopes with a passing secondary metric. Scope_840 and scope_842 are ineligible or restricted to zero max spend, while scope_841 has a higher cost per outcome of USD 3.59. All constraints, limits, and cutoff evidence are strictly satisfied."
+  }
+}

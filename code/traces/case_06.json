@@ -1,0 +1,333 @@
+{
+  "case_id": "case_06",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-04",
+  "elapsed_ms": 82893,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 4,
+      "placement_metrics_count": 16,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 82886,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 8,
+            "totalErrors": 0,
+            "totalLatencyMs": 42612,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 63017,
+            "prompt": 230344,
+            "candidates": 2435,
+            "total": 242433,
+            "cached": 167327,
+            "thoughts": 9654,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 8,
+              "totalErrors": 0,
+              "totalLatencyMs": 42612,
+              "tokens": {
+                "input": 63017,
+                "prompt": 230344,
+                "candidates": 2435,
+                "total": 242433,
+                "cached": 167327,
+                "thoughts": 9654,
+                "tool": 0
+              }
+            }
+          }
+        },
+        "gemini-2.5-flash": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 2,
+            "totalLatencyMs": 2911,
+            "errorsByType": {
+              "ApiError": 2
+            }
+          },
+          "tokens": {
+            "input": 0,
+            "prompt": 0,
+            "candidates": 0,
+            "total": 0,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 2,
+              "totalLatencyMs": 2911,
+              "tokens": {
+                "input": 0,
+                "prompt": 0,
+                "candidates": 0,
+                "total": 0,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_27",
+        "scope": {
+          "scope_id": "scope_02"
+        },
+        "allocation_usd": 74.0
+      },
+      {
+        "ad_variant_id": "ad_27",
+        "scope": {
+          "scope_id": "scope_104"
+        },
+        "allocation_usd": 86.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_02"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.8,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "guide_delivery_failure_rate",
+          "unit": "percent",
+          "value": 20.0,
+          "numerator": 5,
+          "denominator": 25,
+          "status": "confirmed",
+          "limit": 7.0,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_104"
+        },
+        "spend_usd": 71.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.73,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "guide_delivery_failure_rate",
+          "unit": "percent",
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "limit": 7.0,
+          "operator": "<=",
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_02"
+        },
+        "spend_usd": 63.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.5,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "guide_delivery_failure_rate",
+          "unit": "percent",
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "limit": 7.0,
+          "operator": "<=",
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_104"
+        },
+        "spend_usd": 69.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.75,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "guide_delivery_failure_rate",
+          "unit": "percent",
+          "value": 7.69,
+          "numerator": 1,
+          "denominator": 13,
+          "status": "confirmed",
+          "limit": 7.0,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_26",
+        "scope": {
+          "scope_id": "scope_02"
+        },
+        "spend_usd": 76.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.85,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "guide_delivery_failure_rate",
+          "unit": "percent",
+          "value": 7.14,
+          "numerator": 1,
+          "denominator": 14,
+          "status": "confirmed",
+          "limit": 7.0,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_26",
+        "scope": {
+          "scope_id": "scope_104"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.6,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "guide_delivery_failure_rate",
+          "unit": "percent",
+          "value": 20.0,
+          "numerator": 5,
+          "denominator": 25,
+          "status": "confirmed",
+          "limit": 7.0,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_27",
+        "scope": {
+          "scope_id": "scope_02"
+        },
+        "spend_usd": 51.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.83,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "guide_delivery_failure_rate",
+          "unit": "percent",
+          "value": 5.26,
+          "numerator": 1,
+          "denominator": 19,
+          "status": "confirmed",
+          "limit": 7.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_27",
+        "scope": {
+          "scope_id": "scope_104"
+        },
+        "spend_usd": 54.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.84,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "guide_delivery_failure_rate",
+          "unit": "percent",
+          "value": 5.0,
+          "numerator": 1,
+          "denominator": 20,
+          "status": "confirmed",
+          "limit": 7.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_86",
+        "detail": "US delivery of ad_27 with $51 spend and 18 confirmed downloads."
+      },
+      {
+        "source_id": "delivery_94",
+        "detail": "Canada delivery of ad_27 with $54 spend and 19 confirmed downloads."
+      },
+      {
+        "source_id": "secondary-report_95",
+        "detail": "US guide delivery failure rate of 5.26% for ad_27 met the 7% limit."
+      },
+      {
+        "source_id": "secondary-report_104",
+        "detail": "Canada guide delivery failure rate of 5.0% for ad_27 met the 7% limit."
+      }
+    ],
+    "rationale": "Across the United States and Canada, ad_27 is the only ad variant that successfully met the 7% guide delivery failure rate limit (5.26% in US and 5.0% in Canada). Combined across both approved deliveries, ad_27 achieved 37 downloads on $105 spend for a combined cost-per-download of $2.84, which differs from form-submission tracking by confirming PDF delivery. The $160 budget is split by funding US scope_02 up to its cap of $74 and allocating the remaining $86 to Canada scope_104 (within its $95 cap)."
+  }
+}

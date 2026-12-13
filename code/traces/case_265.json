@@ -1,0 +1,255 @@
+{
+  "case_id": "case_265",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-14",
+  "elapsed_ms": 24894,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 6442,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 4262,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 5085,
+            "prompt": 12578,
+            "candidates": 1362,
+            "total": 13940,
+            "cached": 7493,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 4262,
+              "tokens": {
+                "input": 5085,
+                "prompt": 12578,
+                "candidates": 1362,
+                "total": 13940,
+                "cached": 7493,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "Aggregate allocations in scope_808 ($115.0) exceed scope max_spend_usd ($75.0)"
+      ]
+    },
+    {
+      "step": "llm_plan_attempt_2",
+      "latency_ms": 18385,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 16027,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 12634,
+            "prompt": 12634,
+            "candidates": 1547,
+            "total": 19436,
+            "cached": 0,
+            "thoughts": 5255,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 16027,
+              "tokens": {
+                "input": 12634,
+                "prompt": 12634,
+                "candidates": 1547,
+                "total": 19436,
+                "cached": 0,
+                "thoughts": 5255,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_808"
+        },
+        "allocation_usd": 75.0
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_809"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 40.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_808"
+        },
+        "spend_usd": 554.58,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.08,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 7.55,
+          "numerator": 108,
+          "denominator": 1431,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_808"
+        },
+        "spend_usd": 554.58,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.4,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 8.51,
+          "numerator": 36,
+          "denominator": 423,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_809"
+        },
+        "spend_usd": 589.23,
+        "qualifying_outcomes": 99,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.95,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 7.76,
+          "numerator": 162,
+          "denominator": 2088,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_265",
+        "detail": "Campaign case ID for DailyObjects Stack Leatherette case."
+      },
+      {
+        "source_id": "scope_808",
+        "detail": "Mumbai scope with max spend USD 75.0."
+      },
+      {
+        "source_id": "scope_809",
+        "detail": "Delhi NCR scope with max spend USD 35.0."
+      },
+      {
+        "source_id": "delivery_1558",
+        "detail": "Delivery ID for ad_33 in scope_808."
+      },
+      {
+        "source_id": "delivery_1557",
+        "detail": "Delivery ID for ad_34 in scope_808."
+      },
+      {
+        "source_id": "delivery_1559",
+        "detail": "Delivery ID for ad_34 in scope_809."
+      },
+      {
+        "source_id": "outcome-report_3278",
+        "detail": "Outcome report for ad_33 in scope_808."
+      },
+      {
+        "source_id": "outcome-report_3276",
+        "detail": "Outcome report for ad_34 in scope_808."
+      },
+      {
+        "source_id": "outcome-report_3280",
+        "detail": "Outcome report for ad_34 in scope_809."
+      },
+      {
+        "source_id": "secondary-report_1627",
+        "detail": "Secondary metric report for ad_33 in scope_808."
+      },
+      {
+        "source_id": "secondary-report_1626",
+        "detail": "Secondary metric report for ad_34 in scope_808."
+      },
+      {
+        "source_id": "secondary-report_1628",
+        "detail": "Secondary metric report for ad_34 in scope_809."
+      },
+      {
+        "source_id": "ad-limit_239",
+        "detail": "Ad limit for ad_33 in scope_808."
+      },
+      {
+        "source_id": "ad-limit_238",
+        "detail": "Ad limit for ad_34 in scope_808."
+      }
+    ],
+    "rationale": "We allocate budget across passing variants in approved markets, prioritizing the lowest cost per outcome while strictly respecting scope spending caps. ad_33 in Mumbai (scope_808) receives USD 75.0 (its maximum scope cap) due to its superior cost per retained order ($3.08), and ad_34 in Delhi NCR (scope_809) receives USD 35.0. The remaining USD 40.0 is left unallocated as total available scope capacity is capped at USD 110.0 against the USD 150.0 total budget."
+  }
+}

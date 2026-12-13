@@ -1,0 +1,222 @@
+{
+  "case_id": "case_612",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "elapsed_ms": 21658,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 1,
+      "video_segments_count": 6
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 21653,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 17548,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 13681,
+            "prompt": 13681,
+            "candidates": 1775,
+            "total": 20870,
+            "cached": 0,
+            "thoughts": 5414,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 17548,
+              "tokens": {
+                "input": 13681,
+                "prompt": 13681,
+                "candidates": 1775,
+                "total": 20870,
+                "cached": 0,
+                "thoughts": 5414,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1371"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_151",
+        "scope": {
+          "scope_id": "scope_1372"
+        },
+        "spend_usd": 327.6,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.28,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "percent",
+          "value": 7.32,
+          "numerator": 27,
+          "denominator": 369,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_196",
+        "scope": {
+          "scope_id": "scope_1371"
+        },
+        "spend_usd": 599.76,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 31.57,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "percent",
+          "value": 7.35,
+          "numerator": 25,
+          "denominator": 340,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1371"
+        },
+        "spend_usd": 599.76,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 23.07,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "unit": "percent",
+          "value": 6.45,
+          "numerator": 24,
+          "denominator": 372,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_197",
+        "element": "CTA and pricing display",
+        "reference": "00:03–00:05",
+        "proposed_change": "Maintain the winning 'Shop Now' CTA while ensuring the $25/mo per line pricing is highlighted prominently during the product demo segment.",
+        "reason": "ad_197 ('Shop Now') outperformed ad_196 ('Learn More') in cost per outcome ($23.07 vs $31.57) and transfer failure rate (6.45% vs 7.35%).",
+        "source_id": "ad_197"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_612",
+        "arms": [
+          "ad_197",
+          "ad_196"
+        ],
+        "varied": [
+          "CTA"
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "ad_197 with 'Shop Now' CTA achieved a superior cost per outcome ($23.07) and lower transfer failure rate (6.45%) compared to ad_196 with 'Learn More' CTA ($31.57 and 7.35%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_197_baseline",
+          "ad_197_early_pricing"
+        ],
+        "varied": [
+          "Pricing callout timing"
+        ],
+        "held_fixed": [
+          "Audience (Dallas-Fort Worth iOS 35-54), placement (Instagram feed), CTA ('Shop Now'), offer ($25/mo for 4 lines)."
+        ],
+        "decision_rule": "Test whether moving the $25/mo per line pricing callout earlier in the video (00:01–00:03) improves qualifying conversion rate while keeping transfer failure rate below 10%.",
+        "estimated_cost_usd": 45.0,
+        "available_for_test_usd": 145.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_612",
+        "detail": "Campaign case ID for Dallas-Fort Worth four-line placement."
+      },
+      {
+        "source_id": "scope_1371",
+        "detail": "Eligible scope for Dallas-Fort Worth, Instagram feed, iOS, 35-54 with max spend $145."
+      },
+      {
+        "source_id": "scope_1372",
+        "detail": "Ineligible scope for Houston (eligible: 0)."
+      },
+      {
+        "source_id": "ad_197",
+        "detail": "Winning ad variant using video ad and 'Shop Now' CTA."
+      },
+      {
+        "source_id": "ad_196",
+        "detail": "Comparison ad variant using video ad and 'Learn More' CTA."
+      },
+      {
+        "source_id": "ab-test_612",
+        "detail": "Completed A/B test comparing ad_197 and ad_196 in scope_1371."
+      },
+      {
+        "source_id": "ad-limit_802",
+        "detail": "Ad limit granting effective max spend of $145 for ad_197 in scope_1371."
+      }
+    ],
+    "rationale": "Allocate the full $145 budget to winning variant ad_197 in Dallas–Fort Worth (scope_1371), as it achieved the lowest cost per outcome ($23.07) and met the secondary transfer failure rate limit (6.45% <= 10%). Houston (scope_1372) is excluded due to zero eligibility. A follow-up A/B test is proposed to optimize the winning creative's pricing callout timing."
+  }
+}

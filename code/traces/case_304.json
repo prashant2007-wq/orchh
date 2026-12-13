@@ -1,0 +1,159 @@
+{
+  "case_id": "case_304",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "elapsed_ms": 44924,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 44892,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 42851,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 34551,
+            "prompt": 61107,
+            "candidates": 11738,
+            "total": 72845,
+            "cached": 26556,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 42851,
+              "tokens": {
+                "input": 34551,
+                "prompt": 61107,
+                "candidates": 11738,
+                "total": 72845,
+                "cached": 26556,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_304",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1227"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1227"
+        },
+        "spend_usd": 395.22,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 3132.78,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 5.0,
+          "numerator": 18,
+          "denominator": 360,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1227"
+        },
+        "spend_usd": 395.22,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 3132.78,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 4.84,
+          "numerator": 15,
+          "denominator": 310,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_126",
+        "scope": {
+          "scope_id": "scope_1228"
+        },
+        "spend_usd": 426.72,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 4613.28,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 5.65,
+          "numerator": 42,
+          "denominator": 744,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_4544",
+        "detail": "Confirmed net value for ad_123 in scope_1227"
+      },
+      {
+        "source_id": "secondary-report_2203",
+        "detail": "Confirmed return rate for ad_123 in scope_1227"
+      }
+    ],
+    "rationale": "Ad_123 in scope_1227 meets all requirements and is funded with the full $155 budget."
+  }
+}

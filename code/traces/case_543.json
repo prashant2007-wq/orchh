@@ -1,0 +1,230 @@
+{
+  "case_id": "case_543",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "elapsed_ms": 89301,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 3,
+      "placement_metrics_count": 6,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 64747,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 62723,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 36384,
+            "prompt": 36384,
+            "candidates": 16509,
+            "total": 53784,
+            "cached": 0,
+            "thoughts": 891,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 62723,
+              "tokens": {
+                "input": 36384,
+                "prompt": 36384,
+                "candidates": 16509,
+                "total": 53784,
+                "cached": 0,
+                "thoughts": 891,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_543",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1003"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1003"
+        },
+        "spend_usd": 761.2,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.01,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percent",
+          "value": 7.38,
+          "numerator": 72,
+          "denominator": 976,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1004"
+        },
+        "spend_usd": 761.2,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.52,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percent",
+          "value": 6.9,
+          "numerator": 32,
+          "denominator": 464,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1005"
+        },
+        "spend_usd": 2029.84,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 11.53,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percent",
+          "value": 7.53,
+          "numerator": 112,
+          "denominator": 1488,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1003"
+        },
+        "spend_usd": 761.2,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.65,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percent",
+          "value": 7.32,
+          "numerator": 39,
+          "denominator": 533,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1004"
+        },
+        "spend_usd": 761.2,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.14,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percent",
+          "value": 7.73,
+          "numerator": 90,
+          "denominator": 1164,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1005"
+        },
+        "spend_usd": 1437.84,
+        "qualifying_outcomes": 248,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.8,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percent",
+          "value": 8.11,
+          "numerator": 48,
+          "denominator": 592,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_3870",
+        "detail": "Confirmed outcome report for ad_85 in scope_1003 showing $5.01 CPO."
+      }
+    ],
+    "rationale": "Allocated the full $120 budget to ad_85 in eligible scope_1003 (iOS in Hyderabad), which achieved an efficient confirmed cost per outcome of $5.01 and met all delivery failure limits. Other scopes were ineligible."
+  }
+}

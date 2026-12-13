@@ -1,0 +1,230 @@
+{
+  "case_id": "case_538",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "elapsed_ms": 61044,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 3,
+      "placement_metrics_count": 6,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 60969,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 57274,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 40491,
+            "prompt": 73189,
+            "candidates": 15651,
+            "total": 88840,
+            "cached": 32698,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 57274,
+              "tokens": {
+                "input": 40491,
+                "prompt": 73189,
+                "candidates": 15651,
+                "total": 88840,
+                "cached": 32698,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_538",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_999"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1000"
+        },
+        "spend_usd": 1423.6,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.9,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 4.69,
+          "numerator": 24,
+          "denominator": 512,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_998"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.93,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 4.92,
+          "numerator": 27,
+          "denominator": 549,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_999"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.34,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 5.62,
+          "numerator": 40,
+          "denominator": 712,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1000"
+        },
+        "spend_usd": 1008.32,
+        "qualifying_outcomes": 232,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.35,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 5.0,
+          "numerator": 32,
+          "denominator": 640,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_998"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.41,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 3.45,
+          "numerator": 8,
+          "denominator": 232,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_999"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.18,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 3.51,
+          "numerator": 16,
+          "denominator": 456,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_3857",
+        "detail": "ad_23 on scope_999 achieved $3.18 cost per outcome."
+      }
+    ],
+    "rationale": "Scope_1000 is ineligible. Scope_998 has effective max spend of $0.00. Scope_999 has effective max spend of $135.0, where ad_23 achieved an efficient $3.18 cost per outcome."
+  }
+}

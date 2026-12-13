@@ -1,0 +1,134 @@
+{
+  "case_id": "case_148",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "elapsed_ms": 43748,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 2,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 43716,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 41614,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 35278,
+            "prompt": 65925,
+            "candidates": 11578,
+            "total": 77503,
+            "cached": 30647,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 41614,
+              "tokens": {
+                "input": 35278,
+                "prompt": 65925,
+                "candidates": 11578,
+                "total": 77503,
+                "cached": 30647,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_148",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_722"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 60.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_721"
+        },
+        "spend_usd": 496.85,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.52,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.56,
+          "numerator": 18,
+          "denominator": 324,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_722"
+        },
+        "spend_usd": 496.85,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.28,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.73,
+          "numerator": 22,
+          "denominator": 384,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_181",
+        "detail": "Remaining capacity for ad_46 on scope_721 is 0.0."
+      },
+      {
+        "source_id": "ad-limit_183",
+        "detail": "Max spend limit for ad_47 on scope_722 is 60.0."
+      }
+    ],
+    "rationale": "Ad_46 on scope_721 has zero remaining capacity per updated operations approval, so no budget can be placed there. Ad_47 on scope_722 has an approved ceiling of $60.0, which was fully allocated. The remaining $60 is left unallocated."
+  }
+}

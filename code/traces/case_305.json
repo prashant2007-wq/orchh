@@ -1,0 +1,176 @@
+{
+  "case_id": "case_305",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "elapsed_ms": 78812,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 1,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 78780,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 76617,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 34889,
+            "prompt": 34889,
+            "candidates": 16084,
+            "total": 59554,
+            "cached": 0,
+            "thoughts": 8581,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 76617,
+              "tokens": {
+                "input": 34889,
+                "prompt": 34889,
+                "candidates": 16084,
+                "total": 59554,
+                "cached": 0,
+                "thoughts": 8581,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_305",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_213",
+        "scope": {
+          "scope_id": "scope_1229"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_02",
+        "scope": {
+          "scope_id": "scope_1230"
+        },
+        "spend_usd": 818.65,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.08,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 10.1,
+          "numerator": 70,
+          "denominator": 693,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_212",
+        "scope": {
+          "scope_id": "scope_1229"
+        },
+        "spend_usd": 689.43,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 19.15,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 9.8,
+          "numerator": 35,
+          "denominator": 357,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_213",
+        "scope": {
+          "scope_id": "scope_1229"
+        },
+        "spend_usd": 689.43,
+        "qualifying_outcomes": 49,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 14.07,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 8.82,
+          "numerator": 42,
+          "denominator": 476,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_213",
+        "element": "Headline and caption",
+        "reference": "delivery_2166",
+        "proposed_change": "Refine headline to emphasize model checking before kit request.",
+        "reason": "Ad_213 achieved lower cost per outcome than ad_212 under the signed trafficking handoff.",
+        "source_id": "ad-limit_891"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_305",
+        "changed_element": "The planned comparison changed the presentation.",
+        "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort.",
+        "assignment_method": "Account experiment export.",
+        "reported_on": "2026-01-28",
+        "estimated_cost_usd": 1378.86,
+        "available_for_test_usd": 120.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_5258",
+        "detail": "Confirmed outcome report for ad_213 on scope_1229"
+      }
+    ],
+    "rationale": "Allocated the full $120 budget to ad_213 on eligible NYC scope_1229 because it outperformed ad_212 with a lower cost per outcome ($14.07 vs $19.15). Chicago scope_1230 was excluded due to zero eligibility."
+  }
+}

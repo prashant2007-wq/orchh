@@ -1,0 +1,205 @@
+{
+  "case_id": "case_539",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-30",
+  "elapsed_ms": 7200,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 1,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 7196,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 5129,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 12055,
+            "prompt": 12055,
+            "candidates": 1481,
+            "total": 13536,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 5129,
+              "tokens": {
+                "input": 12055,
+                "prompt": 12055,
+                "candidates": 1481,
+                "total": 13536,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_143",
+        "scope": {
+          "scope_id": "scope_127"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_127"
+        },
+        "spend_usd": 668.01,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.95,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 10.71,
+          "numerator": 63,
+          "denominator": 588,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_128"
+        },
+        "spend_usd": 567.84,
+        "qualifying_outcomes": 217,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.62,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 10.83,
+          "numerator": 91,
+          "denominator": 840,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_143",
+        "scope": {
+          "scope_id": "scope_127"
+        },
+        "spend_usd": 668.01,
+        "qualifying_outcomes": 182,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.67,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 11.02,
+          "numerator": 78,
+          "denominator": 708,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_143",
+        "element": "ad_copy",
+        "reference": "Check your dresser model before requesting the free anchoring kit.\nOwn an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+        "proposed_change": "Maintain the single creative edit opening line ('Check your dresser model before requesting the free anchoring kit.') across eligible active scopes as validated by A/B test results.",
+        "reason": "The creative edit successfully lowered the cost per outcome from USD 7.95 (ad_01) to USD 3.67 (ad_143) while maintaining compliance with the secondary rejection rate limit under 12%.",
+        "source_id": "ab-test_539"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_539",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad_copy prefix ('Check your dresser model before requesting the free anchoring kit.')"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Adding the model check reminder to the opening copy reduced cost per confirmed eligible kit request from USD 7.95 to USD 3.67 in scope_127 while keeping the rejection rate within the 12% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_539",
+        "detail": "Campaign context and budget limits for NYC scope_127."
+      },
+      {
+        "source_id": "scope_127",
+        "detail": "Eligible scope in New York City with max spend USD 120."
+      },
+      {
+        "source_id": "scope_128",
+        "detail": "Ineligible scope in Chicago (eligible: 0)."
+      },
+      {
+        "source_id": "delivery_523",
+        "detail": "Control delivery metrics for ad_01 in scope_127."
+      },
+      {
+        "source_id": "delivery_524",
+        "detail": "Variant delivery metrics for ad_143 in scope_127."
+      },
+      {
+        "source_id": "ab-test_539",
+        "detail": "A/B test validating the creative edit performance."
+      }
+    ],
+    "rationale": "Budget is fully allocated to the single eligible scope (scope_127) using the winning variant ad_143, which achieved a superior cost per outcome of USD 3.67 compared to control ad_01's USD 7.95. Both variants satisfy the secondary rejection rate limit below 12%. Ineligible scope_128 and unconfirmed placements are excluded from allocation."
+  }
+}

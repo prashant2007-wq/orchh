@@ -1,0 +1,250 @@
+{
+  "case_id": "case_600",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-15",
+  "elapsed_ms": 203266,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 77067,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 75007,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 32949,
+            "prompt": 32949,
+            "candidates": 15598,
+            "total": 56636,
+            "cached": 0,
+            "thoughts": 8089,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 75007,
+              "tokens": {
+                "input": 32949,
+                "prompt": 32949,
+                "candidates": 15598,
+                "total": 56636,
+                "cached": 0,
+                "thoughts": 8089,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "Missing case from batch response"
+      ]
+    },
+    {
+      "step": "llm_plan_repair",
+      "latency_ms": 7951,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 5930,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 8063,
+            "prompt": 24347,
+            "candidates": 1485,
+            "total": 25832,
+            "cached": 16284,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 5930,
+              "tokens": {
+                "input": 8063,
+                "prompt": 24347,
+                "candidates": 1485,
+                "total": 25832,
+                "cached": 16284,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1445"
+        },
+        "allocation_usd": 50.0
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1446"
+        },
+        "allocation_usd": 80.0
+      }
+    ],
+    "unallocated_budget_usd": 10.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_164",
+        "scope": {
+          "scope_id": "scope_1445"
+        },
+        "spend_usd": 983.58,
+        "qualifying_outcomes": 429,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.29,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 9.57,
+          "numerator": 45,
+          "denominator": 470,
+          "status": "confirmed",
+          "limit": 5,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1445"
+        },
+        "spend_usd": 983.58,
+        "qualifying_outcomes": 325,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.03,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 2.8,
+          "numerator": 21,
+          "denominator": 749,
+          "status": "confirmed",
+          "limit": 5,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1446"
+        },
+        "spend_usd": 983.58,
+        "qualifying_outcomes": 234,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.2,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 2.65,
+          "numerator": 18,
+          "denominator": 678,
+          "status": "confirmed",
+          "limit": 5,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Ad copy & first session explanation",
+        "reference": "Draft creative question: 'would explaining the first session more plainly improve verified opens?'",
+        "proposed_change": "Test explicit copy explaining what happens during the first app session to address user drop-off.",
+        "reason": "The test is awaiting approval and should not affect today's spend until results are confirmed.",
+        "source_id": null
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_63",
+          "ad_creative_variant_new"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "target_audience",
+          "platform",
+          "channel"
+        ],
+        "decision_rule": "Test whether explaining the first session more plainly improves verified first app opens without violating eligibility limits.",
+        "estimated_cost_usd": 100.0,
+        "available_for_test_usd": 300.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_600",
+        "detail": "Campaign request and constraints for campaign_14"
+      },
+      {
+        "source_id": "scope_1445",
+        "detail": "Scope 1445 placement details and ad_63/ad_164 metrics"
+      },
+      {
+        "source_id": "scope_1446",
+        "detail": "Scope 1446 placement details and ad_64 metrics"
+      },
+      {
+        "source_id": "ad-limit_610",
+        "detail": "Ad limit for ad_63 ($50 max spend)"
+      },
+      {
+        "source_id": "ad-limit_611",
+        "detail": "Ad limit for ad_64 ($80 max spend)"
+      }
+    ],
+    "rationale": "Budget is allocated exclusively to eligible passing placements meeting secondary limits: $50 to ad_63 on scope_1445 and $80 to ad_64 on scope_1446, leaving $10 unallocated to exactly sum to the $140 budget. Ad_164 is excluded due to failing the secondary limit. The proposed creative test is awaiting approval and does not affect today's spend."
+  }
+}

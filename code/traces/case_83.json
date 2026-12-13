@@ -1,0 +1,159 @@
+{
+  "case_id": "case_83",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "elapsed_ms": 84106,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 84059,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 81893,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 32941,
+            "prompt": 32941,
+            "candidates": 15100,
+            "total": 59392,
+            "cached": 0,
+            "thoughts": 11351,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 81893,
+              "tokens": {
+                "input": 32941,
+                "prompt": 32941,
+                "candidates": 15100,
+                "total": 59392,
+                "cached": 0,
+                "thoughts": 11351,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_83",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 78.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "spend_usd": 643.86,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 15.57,
+          "numerator": 19,
+          "denominator": 122,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_357"
+        },
+        "spend_usd": 321.96,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 26.83,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 16.0,
+          "numerator": 20,
+          "denominator": 125,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "spend_usd": 764.64,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 11.59,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 15.93,
+          "numerator": 72,
+          "denominator": 452,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_1723",
+        "detail": "Confirmed outcomes and cost for ad_76 on scope_356"
+      },
+      {
+        "source_id": "secondary-report_925",
+        "detail": "Confirmed dealer no-show rate for ad_76 on scope_356"
+      }
+    ],
+    "rationale": "Allocated the maximum allowed budget of 77.0 USD to ad_76 on scope_356, which has confirmed passing metrics. Ad_75 remains unfunded due to pending outcome status. The remaining 78.0 USD is left unallocated per budget constraints."
+  }
+}

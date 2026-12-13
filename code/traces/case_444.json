@@ -1,0 +1,235 @@
+{
+  "case_id": "case_444",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-18",
+  "elapsed_ms": 89300,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 64747,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 62723,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 36384,
+            "prompt": 36384,
+            "candidates": 16509,
+            "total": 53784,
+            "cached": 0,
+            "thoughts": 891,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 62723,
+              "tokens": {
+                "input": 36384,
+                "prompt": 36384,
+                "candidates": 16509,
+                "total": 53784,
+                "cached": 0,
+                "thoughts": 891,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "Aggregate allocations in scope_925 ($120.0) exceed scope max_spend_usd ($60.0)"
+      ]
+    },
+    {
+      "step": "llm_plan_repair",
+      "latency_ms": 9469,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 7437,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 5219,
+            "prompt": 12486,
+            "candidates": 1404,
+            "total": 15247,
+            "cached": 7267,
+            "thoughts": 1357,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 7437,
+              "tokens": {
+                "input": 5219,
+                "prompt": 12486,
+                "candidates": 1404,
+                "total": 15247,
+                "cached": 7267,
+                "thoughts": 1357,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_925"
+        },
+        "allocation_usd": 60.0
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_926"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 25.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_925"
+        },
+        "spend_usd": 562.73,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.83,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percent",
+          "value": 7.65,
+          "numerator": 91,
+          "denominator": 1190,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_925"
+        },
+        "spend_usd": 562.73,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.36,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percent",
+          "value": 7.14,
+          "numerator": 54,
+          "denominator": 756,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_926"
+        },
+        "spend_usd": 597.94,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.12,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "unit": "percent",
+          "value": 7.41,
+          "numerator": 42,
+          "denominator": 567,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_925",
+        "detail": "Eligible scope for Hyderabad with max spend USD 60.0"
+      },
+      {
+        "source_id": "scope_926",
+        "detail": "Eligible scope for Pune with max spend USD 35.0"
+      },
+      {
+        "source_id": "delivery_1728",
+        "detail": "Delivery record for ad_85 in scope_925 showing $3.83 cost per outcome and 7.65% secondary failure rate"
+      },
+      {
+        "source_id": "delivery_1727",
+        "detail": "Delivery record for ad_86 in scope_925 showing $5.36 cost per outcome and 7.14% secondary failure rate"
+      },
+      {
+        "source_id": "delivery_1729",
+        "detail": "Delivery record for ad_86 in scope_926 showing $7.12 cost per outcome and 7.41% secondary failure rate"
+      },
+      {
+        "source_id": "outcome-report_3632",
+        "detail": "Outcome report for ad_85 in scope_925"
+      },
+      {
+        "source_id": "secondary-report_1797",
+        "detail": "Secondary metric report for ad_85 in scope_925"
+      },
+      {
+        "source_id": "ad-limit_351",
+        "detail": "Ad limit for ad_85 in scope_925 with max spend USD 60.0"
+      },
+      {
+        "source_id": "ad-limit_350",
+        "detail": "Ad limit for ad_86 in scope_925 with max spend USD 60.0"
+      }
+    ],
+    "rationale": "We allocate the maximum permitted budget of $60.0 to the top-performing variant ad_85 in scope_925 (Hyderabad) which yields the lowest cost per outcome ($3.83) while meeting secondary delivery limits. An additional $35.0 is allocated to ad_86 in scope_926 (Pune), respecting its $35.0 scope cap. The remaining $25.0 of the $120 total budget is left unallocated due to strict scope spend caps."
+  }
+}

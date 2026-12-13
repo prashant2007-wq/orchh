@@ -1,0 +1,176 @@
+{
+  "case_id": "case_474",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "elapsed_ms": 33126,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 1,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 33114,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 31054,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 11840,
+            "prompt": 17960,
+            "candidates": 5540,
+            "total": 30016,
+            "cached": 6120,
+            "thoughts": 6516,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 31054,
+              "tokens": {
+                "input": 11840,
+                "prompt": 17960,
+                "candidates": 5540,
+                "total": 30016,
+                "cached": 6120,
+                "thoughts": 6516,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_474",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_182",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "spend_usd": 642.32,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 3725.68,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 6.61,
+          "numerator": 40,
+          "denominator": 605,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_232"
+        },
+        "spend_usd": 546.0,
+        "qualifying_outcomes": 216,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 8526.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 7.23,
+          "numerator": 48,
+          "denominator": 664,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_182",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "spend_usd": 642.32,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 6749.68,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 7.53,
+          "numerator": 56,
+          "denominator": 744,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_182",
+        "element": "ad_copy",
+        "reference": "ad_123",
+        "proposed_change": "Add an opening line checking availability for Bose Sport Open Earbuds.",
+        "reason": "Significantly increases net value and qualifying outcomes while maintaining return rate within limits.",
+        "source_id": "ab-test_474"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_474",
+        "estimated_cost_usd": 642.32,
+        "available_for_test_usd": 340.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_1420",
+        "detail": "Confirmed net value 6749.68 USD for ad_182 on scope_231."
+      },
+      {
+        "source_id": "secondary-report_778",
+        "detail": "Confirmed return rate 7.53% meeting limit 8.0%."
+      }
+    ],
+    "rationale": "Allocated entire budget of USD 155 to ad_182 on scope_231 as it successfully demonstrated higher net contribution in A/B testing while respecting return rate limits. Massachusetts scope_232 is ineligible."
+  }
+}

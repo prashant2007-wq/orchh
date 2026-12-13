@@ -1,0 +1,234 @@
+{
+  "case_id": "case_90",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "elapsed_ms": 59402,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 3,
+      "placement_metrics_count": 6,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 59359,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 57178,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 34828,
+            "prompt": 65475,
+            "candidates": 15139,
+            "total": 80614,
+            "cached": 30647,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 57178,
+              "tokens": {
+                "input": 34828,
+                "prompt": 65475,
+                "candidates": 15139,
+                "total": 80614,
+                "cached": 30647,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_90",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_683"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_683"
+        },
+        "spend_usd": 188.62,
+        "qualifying_outcomes": 38,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 38,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 3.28,
+          "numerator": 8,
+          "denominator": 244,
+          "status": "confirmed",
+          "limit": 6.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_684"
+        },
+        "spend_usd": 188.62,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 20,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 3.47,
+          "numerator": 10,
+          "denominator": 288,
+          "status": "confirmed",
+          "limit": 6.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_685"
+        },
+        "spend_usd": 502.98,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 44,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 3.26,
+          "numerator": 6,
+          "denominator": 184,
+          "status": "confirmed",
+          "limit": 6.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_683"
+        },
+        "spend_usd": 188.62,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 22,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 3.36,
+          "numerator": 8,
+          "denominator": 238,
+          "status": "confirmed",
+          "limit": 6.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_684"
+        },
+        "spend_usd": 188.62,
+        "qualifying_outcomes": 46,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit5": null,
+          "value": 46,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 3.33,
+          "numerator": 8,
+          "denominator": 240,
+          "status": "confirmed",
+          "limit": 6.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_685"
+        },
+        "spend_usd": 356.26,
+        "qualifying_outcomes": 62,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 62,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 3.45,
+          "numerator": 4,
+          "denominator": 116,
+          "status": "confirmed",
+          "limit": 6.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_2861",
+        "detail": "Ad 09 on scope_683 outcome and secondary metrics"
+      },
+      {
+        "source_id": "outcome-report_2863",
+        "detail": "Ad 11 on scope_683 outcome and secondary metrics"
+      }
+    ],
+    "rationale": "Only scope_683 is eligible (eligible: 1). Within scope_683, ad_09 delivers higher confirmed outcomes (38) than ad_11 (22) while meeting the fulfillment rate limit. The full $125 budget is allocated to ad_09 on scope_683."
+  }
+}

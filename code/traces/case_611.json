@@ -1,0 +1,253 @@
+{
+  "case_id": "case_611",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-09",
+  "elapsed_ms": 9042,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 3,
+      "placement_metrics_count": 6,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 9036,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 6952,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 14400,
+            "prompt": 24575,
+            "candidates": 1881,
+            "total": 26456,
+            "cached": 10175,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 6952,
+              "tokens": {
+                "input": 14400,
+                "prompt": 24575,
+                "candidates": 1881,
+                "total": 26456,
+                "cached": 10175,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1058"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1058"
+        },
+        "spend_usd": 297.16,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.71,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 10.34,
+          "numerator": 12,
+          "denominator": 116,
+          "status": "confirmed",
+          "limit": 12,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1059"
+        },
+        "spend_usd": 297.16,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.75,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 9.84,
+          "numerator": 24,
+          "denominator": 244,
+          "status": "confirmed",
+          "limit": 12,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1060"
+        },
+        "spend_usd": 792.44,
+        "qualifying_outcomes": 92,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.61,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 9.46,
+          "numerator": 28,
+          "denominator": 296,
+          "status": "confirmed",
+          "limit": 12,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1058"
+        },
+        "spend_usd": 297.16,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.19,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 9.52,
+          "numerator": 32,
+          "denominator": 336,
+          "status": "confirmed",
+          "limit": 12,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1059"
+        },
+        "spend_usd": 297.16,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.1,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 9.41,
+          "numerator": 32,
+          "denominator": 340,
+          "status": "confirmed",
+          "limit": 12,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1060"
+        },
+        "spend_usd": 561.28,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.38,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 8.33,
+          "numerator": 16,
+          "denominator": 192,
+          "status": "confirmed",
+          "limit": 12,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_611",
+        "detail": "Campaign request and constraints for campaign_29"
+      },
+      {
+        "source_id": "scope_1058",
+        "detail": "Eligible scope in US Northeast with effective max spend USD 125.0"
+      },
+      {
+        "source_id": "scope_1059",
+        "detail": "Ineligible scope with effective max spend USD 0.0"
+      },
+      {
+        "source_id": "scope_1060",
+        "detail": "Ineligible scope with eligible: false"
+      },
+      {
+        "source_id": "delivery_1926",
+        "detail": "Delivery metrics for ad_135 on scope_1058 yielding primary value 3.71 USD and secondary value 10.34 percent"
+      },
+      {
+        "source_id": "outcome-report_4049",
+        "detail": "Outcome report for ad_135 on scope_1058"
+      },
+      {
+        "source_id": "secondary-report_1995",
+        "detail": "Secondary report for ad_135 on scope_1058"
+      }
+    ],
+    "rationale": "Budget is entirely allocated to the only eligible placement meeting the secondary limit (`ad_135` on `scope_1058`), achieving the lowest confirmed cost per qualifying outcome (3.71 USD) while fully respecting the effective maximum spend of 125.0 USD. Other scopes and variants are either ineligible or have zero effective max spend. All secondary metrics meet the required limit of <= 12%."
+  }
+}

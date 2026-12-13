@@ -1,0 +1,216 @@
+{
+  "case_id": "case_58",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "elapsed_ms": 84523,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 3,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 1,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 84456,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 81695,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 32438,
+            "prompt": 32438,
+            "candidates": 15931,
+            "total": 59660,
+            "cached": 0,
+            "thoughts": 11291,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 81695,
+              "tokens": {
+                "input": 32438,
+                "prompt": 32438,
+                "candidates": 15931,
+                "total": 59660,
+                "cached": 0,
+                "thoughts": 11291,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_58",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_241"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_241"
+        },
+        "spend_usd": 615.9,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 11.2,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "percent",
+          "value": 8.89,
+          "numerator": 28,
+          "denominator": 315,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_242"
+        },
+        "spend_usd": 523.5,
+        "qualifying_outcomes": 135,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.88,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "percent",
+          "value": 8.54,
+          "numerator": 35,
+          "denominator": 410,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_241"
+        },
+        "spend_usd": 615.9,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "percent",
+          "value": 8.77,
+          "numerator": 50,
+          "denominator": 570,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_58",
+        "changed_element": "The incumbent retains the original first sentence.",
+        "held_fixed": "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.",
+        "assignment_method": "Main control delivery. The draft-to-publish dashboard keys completion rows to browser sessions. Primary outcome review uses the verified sandbox campaign ID. The publisher check for both treatment batches is still open at the booking cutoff, including migrated draft IDs.",
+        "reported_on": "2026-08-28",
+        "arms": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_697"
+            ],
+            "ad_ids": [
+              "ad_131"
+            ],
+            "scope_ids": [
+              "scope_241"
+            ],
+            "spend_usd": 615.9,
+            "qualifying_outcomes": 55,
+            "primary": {
+              "name": "cost_per_outcome",
+              "unit": "USD",
+              "value": 11.2,
+              "status": "confirmed"
+            },
+            "secondary_value_pct": 8.89,
+            "secondary_counts": "28/315",
+            "meets_limit": true
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_698",
+              "delivery_699"
+            ],
+            "ad_ids": [
+              "ad_184"
+            ],
+            "scope_ids": [
+              "scope_241"
+            ],
+            "spend_usd": 615.9,
+            "qualifying_outcomes": null,
+            "primary": {
+              "name": "cost_per_outcome",
+              "unit": "USD",
+              "value": null,
+              "status": "pending"
+            },
+            "secondary_value_pct": 8.77,
+            "secondary_counts": "50/570",
+            "meets_limit": true
+          }
+        ]
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_1450",
+        "detail": "Confirmed outcome for ad_131 on scope_241"
+      },
+      {
+        "source_id": "secondary-report_795",
+        "detail": "Confirmed failure rate for ad_131 on scope_241"
+      }
+    ],
+    "rationale": "Allocate the full budget of $120 to ad_131 in eligible scope_241 since its outcome and secondary limit are confirmed. Ad_184 remains pending as of the 2026-08-28 cutoff and cannot be funded per rules."
+  }
+}

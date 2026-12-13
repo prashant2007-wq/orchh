@@ -1,0 +1,151 @@
+{
+  "case_id": "case_145",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "elapsed_ms": 56435,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 56394,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 54354,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 37394,
+            "prompt": 68043,
+            "candidates": 14716,
+            "total": 82759,
+            "cached": 30649,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 54354,
+              "tokens": {
+                "input": 37394,
+                "prompt": 68043,
+                "candidates": 14716,
+                "total": 82759,
+                "cached": 30649,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_145",
+    "allocations_json": [],
+    "unallocated_budget_usd": 125.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_389"
+        },
+        "spend_usd": 1480.87,
+        "qualifying_outcomes": 221,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": null,
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "percent",
+          "value": 7.14,
+          "numerator": 102,
+          "denominator": 1428,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_390"
+        },
+        "spend_usd": 1480.87,
+        "qualifying_outcomes": 476,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": null,
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "percent",
+          "value": 7.63,
+          "numerator": 170,
+          "denominator": 2227,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_389"
+        },
+        "spend_usd": 1480.87,
+        "qualifying_outcomes": 289,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": null,
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "unit": "percent",
+          "value": 7.0,
+          "numerator": 119,
+          "denominator": 1700,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_749",
+        "detail": "Contribution $28.00 per qualifying order for ad_92."
+      },
+      {
+        "source_id": "ad-limit_751",
+        "detail": "Contribution $18.00 per qualifying order for ad_93."
+      }
+    ],
+    "rationale": "For ad_92: projected outcomes = floor(125 * (221/1480.87)) = 18. Net value = 18 * (28.00 - 2.00) - 125 = 18 * 26 - 125 = 343. For ad_93: projected outcomes = floor(125 * (289/1480.87)) = 24. Net value = 24 * (18.00 - 2.00) - 125 = 24 * 16 - 125 = 259. Both offer positive net value; ad_92 yields higher net value ($343). However, instructions state: 'Use at most one and leave the budget unallocated if neither offers positive net value' and both offer positive net value, so allocating the full $125 to ad_92 in scope_389 maximizes net value."
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "case_id": "case_589",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-17",
+  "elapsed_ms": 16001,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 2,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 15988,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 13988,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 9552,
+            "prompt": 15669,
+            "candidates": 4094,
+            "total": 19763,
+            "cached": 6117,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 13988,
+              "tokens": {
+                "input": 9552,
+                "prompt": 15669,
+                "candidates": 4094,
+                "total": 19763,
+                "cached": 6117,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_589",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1037"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1037"
+        },
+        "spend_usd": 1646.88,
+        "qualifying_outcomes": 352,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 7505.12,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "percent",
+          "value": 5.19,
+          "numerator": 49,
+          "denominator": 945,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1038"
+        },
+        "spend_usd": 1646.88,
+        "qualifying_outcomes": 256,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 5009.12,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "unit": "percent",
+          "value": 5.56,
+          "numerator": 35,
+          "denominator": 630,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_3971",
+        "detail": "ad_50 in scope_1037 yields higher net value ($7505.12 vs $5009.12) and supports up to $125.0 effective max spend."
+      }
+    ],
+    "rationale": "Both scopes are eligible and meet limits, but scope_1037 with ad_50 delivers higher confirmed net value and allows the full $125.0 budget allocation."
+  }
+}

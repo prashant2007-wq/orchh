@@ -1,0 +1,240 @@
+{
+  "case_id": "case_188",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "elapsed_ms": 107229,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 85334,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 83180,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 33685,
+            "prompt": 33685,
+            "candidates": 15266,
+            "total": 60578,
+            "cached": 0,
+            "thoughts": 11627,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 83180,
+              "tokens": {
+                "input": 33685,
+                "prompt": 33685,
+                "candidates": 15266,
+                "total": 60578,
+                "cached": 0,
+                "thoughts": 11627,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "Missing case from batch response"
+      ]
+    },
+    {
+      "step": "llm_plan_repair",
+      "latency_ms": 6762,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 4676,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 13260,
+            "prompt": 13260,
+            "candidates": 1434,
+            "total": 14694,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 4676,
+              "tokens": {
+                "input": 13260,
+                "prompt": 13260,
+                "candidates": 1434,
+                "total": 14694,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1156"
+        },
+        "allocation_usd": 118.0
+      },
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1156"
+        },
+        "allocation_usd": 32.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1156"
+        },
+        "spend_usd": 539.52,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.21,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 8.0,
+          "numerator": 32,
+          "denominator": 400,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1156"
+        },
+        "spend_usd": 539.52,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.21,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 7.55,
+          "numerator": 32,
+          "denominator": 424,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_1157"
+        },
+        "spend_usd": 657.2,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.73,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 7.19,
+          "numerator": 80,
+          "denominator": 1112,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_34",
+        "element": "image",
+        "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+        "proposed_change": "Keep the single accepted image showing a real hand holding the dark-red case with a visible camera cutout.",
+        "reason": "Ad limit guidelines specify that the paid unit accepts exactly one image showing a real hand holding the dark-red case, avoiding multi-colorway renders.",
+        "source_id": "ad-limit_662"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1156",
+        "detail": "Eligible scope in Mumbai for iPhone owners."
+      },
+      {
+        "source_id": "scope_1157",
+        "detail": "Ineligible scope in Delhi NCR."
+      },
+      {
+        "source_id": "ad-limit_665",
+        "detail": "Ad limit and spend cap for ad_33 on scope_1156 (150.0 USD max spend)."
+      },
+      {
+        "source_id": "ad-limit_662",
+        "detail": "Ad limit and spend cap for ad_34 on scope_1156 (118.0 USD max spend)."
+      },
+      {
+        "source_id": "outcome-report_4340",
+        "detail": "Outcome report for ad_33 on scope_1156."
+      },
+      {
+        "source_id": "outcome-report_4342",
+        "detail": "Outcome report for ad_34 on scope_1156."
+      },
+      {
+        "source_id": "secondary-report_2119",
+        "detail": "Secondary metric return rate report for ad_33."
+      },
+      {
+        "source_id": "secondary-report_2120",
+        "detail": "Secondary metric return rate report for ad_34."
+      }
+    ],
+    "rationale": "Budget is allocated entirely to eligible scope_1156 across passing ad variants ad_34 ($118 capped by its ad limit) and ad_33 ($32 to hit the $150 total budget exactly). Ineligible scope_1157 receives zero budget. Creative recommendations adhere strictly to the single-image dark-red case requirement with a visible camera cutout."
+  }
+}

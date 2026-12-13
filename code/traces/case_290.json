@@ -1,0 +1,134 @@
+{
+  "case_id": "case_290",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-06",
+  "elapsed_ms": 33989,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 2,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 33943,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 31891,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 38885,
+            "prompt": 73627,
+            "candidates": 8973,
+            "total": 82600,
+            "cached": 34742,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 31891,
+              "tokens": {
+                "input": 38885,
+                "prompt": 73627,
+                "candidates": 8973,
+                "total": 82600,
+                "cached": 34742,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_290",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_825"
+        },
+        "allocation_usd": 80.0
+      }
+    ],
+    "unallocated_budget_usd": 80.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_824"
+        },
+        "spend_usd": 1167.48,
+        "qualifying_outcomes": 216,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.41,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 6.38,
+          "numerator": 27,
+          "denominator": 423,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_825"
+        },
+        "spend_usd": 1167.48,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.21,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 7.59,
+          "numerator": 88,
+          "denominator": 1160,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_253",
+        "detail": "Ad 127 scope_824 max spend USD 0.0 due to local stock availability."
+      },
+      {
+        "source_id": "ad-limit_255",
+        "detail": "Ad 128 scope_825 effective max spend USD 80.0."
+      }
+    ],
+    "rationale": "Allocated $80 to ad_128 on scope_825 (its max spend limit). Scope_824 has 0 max spend, leaving the other $80 unallocated."
+  }
+}

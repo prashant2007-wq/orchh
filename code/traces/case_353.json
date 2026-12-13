@@ -1,0 +1,223 @@
+{
+  "case_id": "case_353",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-22",
+  "elapsed_ms": 71547,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 46762,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 44039,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 39790,
+            "prompt": 75335,
+            "candidates": 12921,
+            "total": 88256,
+            "cached": 35545,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 44039,
+              "tokens": {
+                "input": 39790,
+                "prompt": 75335,
+                "candidates": 12921,
+                "total": 88256,
+                "cached": 35545,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "Aggregate allocations in scope_867 ($105.0) exceed scope max_spend_usd ($70.0)"
+      ]
+    },
+    {
+      "step": "llm_plan_repair",
+      "latency_ms": 17879,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 15813,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 12187,
+            "prompt": 12187,
+            "candidates": 1182,
+            "total": 18210,
+            "cached": 0,
+            "thoughts": 4841,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 15813,
+              "tokens": {
+                "input": 12187,
+                "prompt": 12187,
+                "candidates": 1182,
+                "total": 18210,
+                "cached": 0,
+                "thoughts": 4841,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_867"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_868"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 35.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_867"
+        },
+        "spend_usd": 70.0,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.36,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "unit": "percent",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 216,
+          "status": "confirmed",
+          "limit": 2.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_867"
+        },
+        "spend_usd": 0.0,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.17,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "unit": "percent",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 198,
+          "status": "confirmed",
+          "limit": 2.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_868"
+        },
+        "spend_usd": 35.0,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 15.43,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "unit": "percent",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 198,
+          "status": "confirmed",
+          "limit": 2.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_353",
+        "detail": "Case configuration, budget, objective, and campaign question."
+      },
+      {
+        "source_id": "scope_867",
+        "detail": "US Eastern scope configuration and max spend limit of $70.0."
+      },
+      {
+        "source_id": "scope_868",
+        "detail": "US Pacific scope configuration and max spend limit of $35.0."
+      },
+      {
+        "source_id": "delivery_1645",
+        "detail": "Delivery performance and outcomes for ad_107 in scope_867."
+      },
+      {
+        "source_id": "delivery_1646",
+        "detail": "Delivery performance and outcomes for ad_108 in scope_867."
+      },
+      {
+        "source_id": "delivery_1647",
+        "detail": "Delivery performance and outcomes for ad_108 in scope_868."
+      }
+    ],
+    "rationale": "We allocated the maximum allowable budget of $70.0 to ad_107 in scope_867 (US Eastern), which achieved the lowest cost per outcome ($6.36) while meeting secondary limits. We also allocated $35.0 to ad_108 in scope_868 (US Pacific) up to its scope limit. The remaining $35.0 of the $140 total budget is left unallocated due to strict market spending caps."
+  }
+}

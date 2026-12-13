@@ -1,0 +1,261 @@
+{
+  "case_id": "case_413",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-09",
+  "elapsed_ms": 65438,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 3,
+      "placement_metrics_count": 4,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 33943,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 31891,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 38885,
+            "prompt": 73627,
+            "candidates": 8973,
+            "total": 82600,
+            "cached": 34742,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 31891,
+              "tokens": {
+                "input": 38885,
+                "prompt": 73627,
+                "candidates": 8973,
+                "total": 82600,
+                "cached": 34742,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "Missing case from batch response"
+      ]
+    },
+    {
+      "step": "llm_plan_repair",
+      "latency_ms": 7968,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 5932,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 6825,
+            "prompt": 24421,
+            "candidates": 1593,
+            "total": 26014,
+            "cached": 17596,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 5932,
+              "tokens": {
+                "input": 6825,
+                "prompt": 24421,
+                "candidates": 1593,
+                "total": 26014,
+                "cached": 17596,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1284"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1283"
+        },
+        "spend_usd": 872.28,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "status": "unavailable",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1284"
+        },
+        "spend_usd": 923.49,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.66,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 8.11,
+          "numerator": 27,
+          "denominator": 333,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1284"
+        },
+        "spend_usd": 923.49,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.7,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 7.81,
+          "numerator": 35,
+          "denominator": 448,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1285"
+        },
+        "spend_usd": 1087.65,
+        "qualifying_outcomes": 288,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.78,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 7.69,
+          "numerator": 63,
+          "denominator": 819,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_413",
+        "detail": "Campaign request and constraints for case_413."
+      },
+      {
+        "source_id": "delivery_2241",
+        "detail": "Placement metrics for ad_127 on scope_1284."
+      },
+      {
+        "source_id": "delivery_2242",
+        "detail": "Placement metrics for ad_128 on scope_1284."
+      },
+      {
+        "source_id": "delivery_2243",
+        "detail": "Placement metrics for ad_128 on scope_1285."
+      },
+      {
+        "source_id": "delivery_2244",
+        "detail": "Placement metrics for ad_127 on scope_1283."
+      },
+      {
+        "source_id": "outcome-report_4709",
+        "detail": "Outcome report for ad_127 on scope_1284."
+      },
+      {
+        "source_id": "secondary-report_2269",
+        "detail": "Secondary metric report for ad_127 on scope_1284."
+      },
+      {
+        "source_id": "outcome-report_4711",
+        "detail": "Outcome report for ad_128 on scope_1284."
+      },
+      {
+        "source_id": "secondary-report_2270",
+        "detail": "Secondary metric report for ad_128 on scope_1284."
+      },
+      {
+        "source_id": "outcome-report_4713",
+        "detail": "Outcome report for ad_128 on scope_1285."
+      },
+      {
+        "source_id": "secondary-report_2271",
+        "detail": "Secondary metric report for ad_128 on scope_1285."
+      }
+    ],
+    "rationale": "Budget is allocated entirely to ad_127 in scope_1284 because it is eligible, meets the secondary limit constraint, and achieves the lowest cost per outcome among eligible placements in the designated scope. Other scopes or ad variants are either ineligible or have higher cost per outcome. All constraints and evidence cutoff rules are strictly respected."
+  }
+}

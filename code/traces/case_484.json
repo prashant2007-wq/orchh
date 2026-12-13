@@ -1,0 +1,237 @@
+{
+  "case_id": "case_484",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-18",
+  "elapsed_ms": 141888,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 4,
+      "placement_metrics_count": 4,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 77067,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 75007,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 32949,
+            "prompt": 32949,
+            "candidates": 15598,
+            "total": 56636,
+            "cached": 0,
+            "thoughts": 8089,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 75007,
+              "tokens": {
+                "input": 32949,
+                "prompt": 32949,
+                "candidates": 15598,
+                "total": 56636,
+                "cached": 0,
+                "thoughts": 8089,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "Missing case from batch response"
+      ]
+    },
+    {
+      "step": "llm_plan_repair",
+      "latency_ms": 6762,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 4729,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 11997,
+            "prompt": 11997,
+            "candidates": 1352,
+            "total": 13349,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 4729,
+              "tokens": {
+                "input": 11997,
+                "prompt": 11997,
+                "candidates": 1352,
+                "total": 13349,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_957"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_957"
+        },
+        "spend_usd": 796.86,
+        "qualifying_outcomes": 153,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.21,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 2.67,
+          "numerator": 36,
+          "denominator": 1350,
+          "status": "confirmed",
+          "limit": 5,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_958"
+        },
+        "spend_usd": 796.86,
+        "qualifying_outcomes": 81,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.84,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 2.38,
+          "numerator": 18,
+          "denominator": 756,
+          "status": "confirmed",
+          "limit": 5,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_959"
+        },
+        "spend_usd": 796.86,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.38,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 3.07,
+          "numerator": 35,
+          "denominator": 1141,
+          "status": "confirmed",
+          "limit": 5,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_960"
+        },
+        "spend_usd": 796.86,
+        "qualifying_outcomes": 135,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.9,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 2.63,
+          "numerator": 9,
+          "denominator": 342,
+          "status": "confirmed",
+          "limit": 5,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_484",
+        "detail": "Campaign case for DraftKings first app session campaign."
+      },
+      {
+        "source_id": "delivery_1775",
+        "detail": "Delivery record for ad_63 on scope_957 showing $5.21 cost per outcome and 2.67% rejection rate."
+      },
+      {
+        "source_id": "delivery_1777",
+        "detail": "Delivery record for ad_64 on scope_959 showing $7.38 cost per outcome and 3.07% rejection rate."
+      },
+      {
+        "source_id": "outcome-report_3730",
+        "detail": "Outcome report confirming 153 qualifying outcomes for ad_63 on scope_957."
+      },
+      {
+        "source_id": "secondary-report_1844",
+        "detail": "Secondary metric report confirming install eligibility rejection rate of 2.67% for ad_63 on scope_957."
+      }
+    ],
+    "rationale": "Budget is allocated entirely to ad_63 on scope_957 as it yields the lowest confirmed cost per eligible first app open ($5.21) while safely meeting the secondary limit of <= 5%. Ineligible scopes are excluded, and the entire $140 budget is fully absorbed up to the effective max spend limit. All decisions strictly adhere to the evidence available by the 2026-09-18 cutoff."
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "case_id": "case_499",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "elapsed_ms": 53194,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 2,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 53124,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 51106,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 39978,
+            "prompt": 72675,
+            "candidates": 13851,
+            "total": 86526,
+            "cached": 32697,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 51106,
+              "tokens": {
+                "input": 39978,
+                "prompt": 72675,
+                "candidates": 13851,
+                "total": 86526,
+                "cached": 32697,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_499",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_970"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_970"
+        },
+        "spend_usd": 1212.64,
+        "qualifying_outcomes": 273,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.44,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 7.94,
+          "numerator": 65,
+          "denominator": 819,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_971"
+        },
+        "spend_usd": 1212.64,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.22,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "unit": "percent",
+          "value": 4.88,
+          "numerator": 26,
+          "denominator": 533,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_3765",
+        "detail": "ad_41 achieved USD 4.44 cost per outcome with 273 qualifying outcomes"
+      }
+    ],
+    "rationale": "Ad_41 on scope_970 has superior performance ($4.44 cost per outcome) and full max spend allowance ($160). Allocated the full $160 budget to ad_41 on scope_970."
+  }
+}

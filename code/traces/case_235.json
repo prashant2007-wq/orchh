@@ -1,0 +1,159 @@
+{
+  "case_id": "case_235",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "elapsed_ms": 90426,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 90392,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 88363,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 25762,
+            "prompt": 33053,
+            "candidates": 16128,
+            "total": 64817,
+            "cached": 7291,
+            "thoughts": 15636,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 88363,
+              "tokens": {
+                "input": 25762,
+                "prompt": 33053,
+                "candidates": 16128,
+                "total": 64817,
+                "cached": 7291,
+                "thoughts": 15636,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_235",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_442"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_442"
+        },
+        "spend_usd": 415.25,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 17.65,
+          "numerator": 30,
+          "denominator": 170,
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_443"
+        },
+        "spend_usd": 207.6,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 20.76,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 16.98,
+          "numerator": 27,
+          "denominator": 159,
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_442"
+        },
+        "spend_usd": 493.1,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.86,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 18.06,
+          "numerator": 52,
+          "denominator": 288,
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_2026",
+        "detail": "ad_54 outcome report status is pending with settlement date 2026-01-18 (after as_of 2026-01-13)."
+      },
+      {
+        "source_id": "delivery_987",
+        "detail": "Confirmed delivery for ad_55 with $9.86 CPO and $65 spend cap."
+      }
+    ],
+    "rationale": "Allocate $65 (the maximum allowed by ad-limit_94) to ad_55 on scope_442, which achieved a confirmed $9.86 CPO. Do not fund or test ad_54 because its outcome status is pending until January 18, 2026, violating the as_of cutoff rule. Leave the remaining $65 unallocated."
+  }
+}

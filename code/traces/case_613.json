@@ -1,0 +1,269 @@
+{
+  "case_id": "case_613",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "elapsed_ms": 17248,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 1,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 17243,
+      "models": {
+        "gemini-2.5-flash": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 1,
+            "totalLatencyMs": 1452,
+            "errorsByType": {
+              "ApiError": 1
+            }
+          },
+          "tokens": {
+            "input": 0,
+            "prompt": 0,
+            "candidates": 0,
+            "total": 0,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 1,
+              "totalLatencyMs": 1452,
+              "tokens": {
+                "input": 0,
+                "prompt": 0,
+                "candidates": 0,
+                "total": 0,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        },
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 7143,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 7554,
+            "prompt": 23837,
+            "candidates": 1811,
+            "total": 25648,
+            "cached": 16283,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 7143,
+              "tokens": {
+                "input": 7554,
+                "prompt": 23837,
+                "candidates": 1811,
+                "total": 25648,
+                "cached": 16283,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_180",
+        "scope": {
+          "scope_id": "scope_225"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_225"
+        },
+        "spend_usd": 783.37,
+        "qualifying_outcomes": 77,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.17,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "percent",
+          "value": 8.8,
+          "numerator": 77,
+          "denominator": 875,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_226"
+        },
+        "spend_usd": 665.84,
+        "qualifying_outcomes": 210,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.17,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "percent",
+          "value": 8.62,
+          "numerator": 70,
+          "denominator": 812,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_180",
+        "scope": {
+          "scope_id": "scope_225"
+        },
+        "spend_usd": 783.37,
+        "qualifying_outcomes": 175,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.48,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "unit": "percent",
+          "value": 9.38,
+          "numerator": 84,
+          "denominator": 896,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_180",
+        "element": "ad_copy and cta",
+        "reference": "ad_113",
+        "proposed_change": "Add an opening line to existing ad copy (\"Run the required workflow before publishing your first project.\\nReady to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\") and set CTA to \"Learn More\".",
+        "reason": "Successfully improved cost per verified first published project compared to control while meeting secondary verification failure limits.",
+        "source_id": "ab-test_613"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_613",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad_copy opening line",
+          "cta label (\"Learn More\")"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Adding an opening line to ad copy and including a \"Learn More\" CTA improved cost per outcome from USD 10.17 to USD 4.48 while keeping the verification failure rate under the 10% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_613",
+        "detail": "Campaign request and constraints for campaign_24 with budget USD 145."
+      },
+      {
+        "source_id": "scope_225",
+        "detail": "Eligible scope in Northeast US matching budget and target audience."
+      },
+      {
+        "source_id": "scope_226",
+        "detail": "Ineligible scope on West Coast."
+      },
+      {
+        "source_id": "delivery_672",
+        "detail": "Delivery for ad_113 in scope_225."
+      },
+      {
+        "source_id": "delivery_673",
+        "detail": "Delivery for ad_180 in scope_225."
+      },
+      {
+        "source_id": "delivery_674",
+        "detail": "Delivery for ad_114 in scope_226."
+      },
+      {
+        "source_id": "outcome-report_1400",
+        "detail": "Outcome report for ad_113."
+      },
+      {
+        "source_id": "secondary-report_767",
+        "detail": "Secondary metric report for ad_113."
+      },
+      {
+        "source_id": "outcome-report_1402",
+        "detail": "Outcome report for ad_180."
+      },
+      {
+        "source_id": "secondary-report_768",
+        "detail": "Secondary metric report for ad_180."
+      },
+      {
+        "source_id": "outcome-report_1404",
+        "detail": "Outcome report for ad_114."
+      },
+      {
+        "source_id": "secondary-report_769",
+        "detail": "Secondary metric report for ad_114."
+      },
+      {
+        "source_id": "ab-test_613",
+        "detail": "A/B test comparing ad_113 and ad_180 in Northeast scope_225."
+      }
+    ],
+    "rationale": "The full budget of USD 145 is allocated entirely to the highest performing eligible ad variant (ad_180) in eligible scope_225, which meets the secondary verification failure rate limit of 10% with a rate of 9.38% and achieves a superior cost per outcome of USD 4.48 compared to the control. Ineligible scopes and variants failing limits are excluded. Creative changes involving an opening copy line and \"Learn More\" CTA are credited for the performance improvement."
+  }
+}

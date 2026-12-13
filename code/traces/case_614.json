@@ -1,0 +1,227 @@
+{
+  "case_id": "case_614",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "elapsed_ms": 17708,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 7
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 17703,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 15464,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 13458,
+            "prompt": 13458,
+            "candidates": 1696,
+            "total": 19892,
+            "cached": 0,
+            "thoughts": 4738,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 15464,
+              "tokens": {
+                "input": 13458,
+                "prompt": 13458,
+                "candidates": 1696,
+                "total": 19892,
+                "cached": 0,
+                "thoughts": 4738,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1373"
+        },
+        "allocation_usd": 116.0
+      }
+    ],
+    "unallocated_budget_usd": 19.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_18",
+        "scope": {
+          "scope_id": "scope_1374"
+        },
+        "spend_usd": 850.88,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.43,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 5.88,
+          "numerator": 64,
+          "denominator": 1088,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1373"
+        },
+        "spend_usd": 770.24,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.35,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 5.0,
+          "numerator": 24,
+          "denominator": 480,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1373"
+        },
+        "spend_usd": 770.24,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.35,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "unit": "percent",
+          "value": 4.55,
+          "numerator": 16,
+          "denominator": 352,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "element": "video_cut",
+        "reference": "00:00–00:05",
+        "proposed_change": "Retain the opening kiosk shutter opening with the physical Postal Service sign (00:00–00:02) and presenter Jeff holding the purple gift message board (00:02–00:05).",
+        "reason": "Complies with the live production sign-off requiring both the physical Postal Service sign and the presenter's purple gift message board visible in the cut while excluding animated-only cards.",
+        "source_id": "ad-limit_680"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_614",
+        "detail": "Case context and question requirements"
+      },
+      {
+        "source_id": "scope_1373",
+        "detail": "Greater London scope, eligible"
+      },
+      {
+        "source_id": "scope_1374",
+        "detail": "West Midlands scope, ineligible"
+      },
+      {
+        "source_id": "delivery_2363",
+        "detail": "Delivery metrics for ad_21 on scope_1373"
+      },
+      {
+        "source_id": "delivery_2364",
+        "detail": "Delivery metrics for ad_23 on scope_1373"
+      },
+      {
+        "source_id": "delivery_2365",
+        "detail": "Delivery metrics for ad_18 on scope_1374"
+      },
+      {
+        "source_id": "outcome-report_4962",
+        "detail": "Outcome report for ad_21"
+      },
+      {
+        "source_id": "outcome-report_4964",
+        "detail": "Outcome report for ad_23"
+      },
+      {
+        "source_id": "outcome-report_4966",
+        "detail": "Outcome report for ad_18"
+      },
+      {
+        "source_id": "secondary-report_2374",
+        "detail": "Secondary metric report for ad_21"
+      },
+      {
+        "source_id": "secondary-report_2375",
+        "detail": "Secondary metric report for ad_23"
+      },
+      {
+        "source_id": "secondary-report_2376",
+        "detail": "Secondary metric report for ad_18"
+      },
+      {
+        "source_id": "ad-limit_680",
+        "detail": "Ad limit and live sign-off for ad_21"
+      },
+      {
+        "source_id": "ad-limit_683",
+        "detail": "Ad limit and live sign-off for ad_23"
+      },
+      {
+        "source_id": "ad_18",
+        "detail": "Ad variant 18 metadata"
+      },
+      {
+        "source_id": "ad_21",
+        "detail": "Ad variant 21 metadata"
+      },
+      {
+        "source_id": "ad_23",
+        "detail": "Ad variant 23 metadata"
+      }
+    ],
+    "rationale": "Allocating USD 116.0 to ad_21 in Greater London (scope_1373) respects the effective max spend cap and aligns with the live production sign-off requiring the live postal booth and presenter's purple message board. Ad_23 is excluded because its animated-only paper-craft format violates the sign-off restrictions. The remaining USD 19.0 of the total USD 135 budget is left unallocated due to ad limit constraints, achieving optimal cost efficiency under the secondary metric limit."
+  }
+}

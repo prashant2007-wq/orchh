@@ -1,0 +1,183 @@
+{
+  "case_id": "case_601",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-06",
+  "elapsed_ms": 6557,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 6552,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 4427,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 12090,
+            "prompt": 12090,
+            "candidates": 1305,
+            "total": 13395,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 4427,
+              "tokens": {
+                "input": 12090,
+                "prompt": 12090,
+                "candidates": 1305,
+                "total": 13395,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "spend_usd": 732.72,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.72,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 7.69,
+          "numerator": 31,
+          "denominator": 403,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1362"
+        },
+        "spend_usd": 862.96,
+        "qualifying_outcomes": 240,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.6,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 7.87,
+          "numerator": 80,
+          "denominator": 1016,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "spend_usd": 732.72,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.58,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 6.52,
+          "numerator": 24,
+          "denominator": 368,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "offer_callout",
+        "reference": "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+        "proposed_change": "Incorporate a creator-led style or direct bundled value callout (similar to Dunkin's app-linked meal deal review format seen in delivery_2348) to drive higher engagement and clearer value proposition.",
+        "reason": "Dunkin' peer ad delivery_2348 achieved high interactions (1554) and clicks (1134) in Seattle by using an authentic user review format with clear pricing/deal visibility.",
+        "source_id": "delivery_2348"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_601",
+        "detail": "Campaign review scope and budget constraints."
+      },
+      {
+        "source_id": "delivery_2348",
+        "detail": "Reference peer extract for Dunkin' engagement and interaction benchmark in Seattle."
+      },
+      {
+        "source_id": "scope_1361",
+        "detail": "Eligible scope in Seattle for Starbucks campaign."
+      },
+      {
+        "source_id": "scope_1362",
+        "detail": "Ineligible scope in Boston."
+      },
+      {
+        "source_id": "outcome-report_4924",
+        "detail": "Ad 13 outcome report and cost per outcome in Seattle."
+      },
+      {
+        "source_id": "secondary-report_2359",
+        "detail": "Ad 13 seven day uninstall rate secondary metric report."
+      }
+    ],
+    "rationale": "Allocated the full USD 130 budget entirely to the top-performing eligible ad variant ad_13 in scope_1361, which achieved the lowest cost per outcome ($4.58) and met all secondary uninstall limits. Ineligible scopes (Boston) received zero funding per eligibility rules. Inspired by Dunkin' peer delivery_2348 in Seattle, a creator-led review element was recommended to set an engagement target for future creative tests."
+  }
+}

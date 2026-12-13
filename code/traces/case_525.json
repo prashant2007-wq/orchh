@@ -1,0 +1,134 @@
+{
+  "case_id": "case_525",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-21",
+  "elapsed_ms": 71550,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 46762,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 44039,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 39790,
+            "prompt": 75335,
+            "candidates": 12921,
+            "total": 88256,
+            "cached": 35545,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 44039,
+              "tokens": {
+                "input": 39790,
+                "prompt": 75335,
+                "candidates": 12921,
+                "total": 88256,
+                "cached": 35545,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_525",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_601"
+        },
+        "allocation_usd": 70.0
+      }
+    ],
+    "unallocated_budget_usd": 70.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_601"
+        },
+        "spend_usd": 273.8,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.27,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "unit": "percent",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 380,
+          "status": "confirmed",
+          "limit": 2.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_601"
+        },
+        "spend_usd": 230.56,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "unit": "percent",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 564,
+          "status": "confirmed",
+          "limit": 2.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_2574",
+        "detail": "Confirmed outcome performance for ad_108 in scope_601."
+      },
+      {
+        "source_id": "ad-limit_117",
+        "detail": "Effective max spend limit of $70 for ad_108 in scope_601."
+      }
+    ],
+    "rationale": "Allocated $70 (the maximum effective spend limit) to ad_108 in scope_601. Ad_107 has pending primary outcomes and cannot be funded. Left the remaining $70 unallocated."
+  }
+}

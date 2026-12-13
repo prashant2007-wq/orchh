@@ -1,0 +1,176 @@
+{
+  "case_id": "case_86",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "elapsed_ms": 33988,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 1,
+      "video_segments_count": 6
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 33943,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 31891,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 38885,
+            "prompt": 73627,
+            "candidates": 8973,
+            "total": 82600,
+            "cached": 34742,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 31891,
+              "tokens": {
+                "input": 38885,
+                "prompt": 73627,
+                "candidates": 8973,
+                "total": 82600,
+                "cached": 34742,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_86",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 101,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.84,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 6.52,
+          "numerator": 24,
+          "denominator": 368,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_209",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.55,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 7.41,
+          "numerator": 32,
+          "denominator": 432,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_130",
+        "scope": {
+          "scope_id": "scope_1107"
+        },
+        "spend_usd": 835.44,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.97,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 7.19,
+          "numerator": 80,
+          "denominator": 1112,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "element": "Opening scene product visibility",
+        "reference": "media/hersheys/creme-bars-15s-1419606686685883.mp4",
+        "proposed_change": "Maintain train rider visibly holding the featured Creme Bar at 00:00-00:01.",
+        "reason": "Meets signed trafficking handoff and retailer requirements while delivering superior efficiency.",
+        "source_id": "ad-limit_867"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_86",
+        "estimated_cost_usd": 1582.88,
+        "available_for_test_usd": 310.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_5250",
+        "detail": "Ad 208 achieved $7.84 cost per outcome in Northeast YouTube feed placement."
+      },
+      {
+        "source_id": "ad-limit_867",
+        "detail": "Signed trafficking handoff mandates commuter-story placement introducing the bar with the train rider visibly holding it."
+      }
+    ],
+    "rationale": "Allocated the full $160 budget to ad_208 in scope_1106, as it outperformed ad_209 with a lower cost per outcome ($7.84 vs $10.55) and satisfied all creative and substitution limits."
+  }
+}

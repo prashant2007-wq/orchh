@@ -1,0 +1,169 @@
+{
+  "case_id": "case_34",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-15",
+  "elapsed_ms": 94217,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 1,
+      "placement_metrics_count": 1,
+      "ab_tests_count": 0,
+      "video_segments_count": 4
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 94202,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 8,
+            "totalErrors": 0,
+            "totalLatencyMs": 60248,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 65771,
+            "prompt": 284204,
+            "candidates": 7780,
+            "total": 303816,
+            "cached": 218433,
+            "thoughts": 11832,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 8,
+              "totalErrors": 0,
+              "totalLatencyMs": 60248,
+              "tokens": {
+                "input": 65771,
+                "prompt": 284204,
+                "candidates": 7780,
+                "total": 303816,
+                "cached": 218433,
+                "thoughts": 11832,
+                "tool": 0
+              }
+            }
+          }
+        },
+        "gemini-2.5-flash": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 1,
+            "totalLatencyMs": 596,
+            "errorsByType": {
+              "ApiError": 1
+            }
+          },
+          "tokens": {
+            "input": 0,
+            "prompt": 0,
+            "candidates": 0,
+            "total": 0,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 1,
+              "totalLatencyMs": 596,
+              "tokens": {
+                "input": 0,
+                "prompt": 0,
+                "candidates": 0,
+                "total": 0,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_34",
+    "allocations_json": [],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_125"
+        },
+        "spend_usd": 54.0,
+        "qualifying_outcomes": 9,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "unit": "percent",
+          "value": 7.14,
+          "numerator": 3,
+          "denominator": 42,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "video opening",
+        "reference": "00:04-00:08",
+        "proposed_change": "Move the pickup-time selection interface scene to the opening (00:00-00:03).",
+        "reason": "The pickup-time selector generated 29 CTA clicks (~5.28 per 100 start playbacks) compared to 7 CTA clicks (~0.71 per 100 start playbacks) in the current opening.",
+        "source_id": "video-segment_473"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current video opening",
+          "pickup-time selector opened first"
+        ],
+        "varied": [
+          "video opening scene"
+        ],
+        "held_fixed": [
+          "Seattle audience",
+          "copy",
+          "CTA",
+          "offer",
+          "placement"
+        ],
+        "decision_rule": "Switch if moving the pickup-time selector to the opening lowers cost per fulfilled first order and keeps seven-day uninstalls at or below 10% after settling."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "video-segment_443",
+        "detail": "Current opening (00:00-00:03) generated 7 CTA clicks across 980 start playbacks (~0.71 per 100 playbacks)."
+      },
+      {
+        "source_id": "video-segment_473",
+        "detail": "Pickup-time selector (00:04-00:08) generated 29 CTA clicks across 549 start playbacks (~5.28 per 100 playbacks)."
+      },
+      {
+        "source_id": "secondary-report_581",
+        "detail": "Seattle ad_13 uninstall rate of 7.14% meets the 10% limit."
+      }
+    ],
+    "rationale": "With budget fully assigned previously (USD 0 new spend), we analyze engagement for ad_13 in Seattle. The current opening (00:00-00:03) yields only 7 CTA clicks (~0.71 per 100 start playbacks), whereas the later pickup-time selector (00:04-00:08) yields 29 CTA clicks (~5.28 per 100 playbacks). We recommend testing an edit moving the pickup-time selector to the opening, evaluated on fulfilled first paid app orders and ensuring 7-day uninstalls remain at or below 10%."
+  }
+}

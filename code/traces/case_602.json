@@ -1,0 +1,257 @@
+{
+  "case_id": "case_602",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "elapsed_ms": 8514,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 3,
+      "placement_metrics_count": 6,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 8508,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 6115,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 5854,
+            "prompt": 11963,
+            "candidates": 1888,
+            "total": 13851,
+            "cached": 6109,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 6115,
+              "tokens": {
+                "input": 5854,
+                "prompt": 11963,
+                "candidates": 1888,
+                "total": 13851,
+                "cached": 6109,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1047"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1047"
+        },
+        "spend_usd": 384.1,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.49,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "percent",
+          "value": 4.88,
+          "numerator": 10,
+          "denominator": 205,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1048"
+        },
+        "spend_usd": 384.1,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.91,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "percent",
+          "value": 7.85,
+          "numerator": 60,
+          "denominator": 764,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1049"
+        },
+        "spend_usd": 1024.25,
+        "qualifying_outcomes": 125,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.19,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "percent",
+          "value": 8.09,
+          "numerator": 70,
+          "denominator": 865,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1047"
+        },
+        "spend_usd": 384.1,
+        "qualifying_outcomes": 70,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.49,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "percent",
+          "value": 7.53,
+          "numerator": 44,
+          "denominator": 584,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1048"
+        },
+        "spend_usd": 384.1,
+        "qualifying_outcomes": 130,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.95,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "percent",
+          "value": 7.14,
+          "numerator": 10,
+          "denominator": 140,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1049"
+        },
+        "spend_usd": 725.5,
+        "qualifying_outcomes": 170,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.27,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "percent",
+          "value": 7.05,
+          "numerator": 55,
+          "denominator": 780,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_602",
+        "detail": "Case ID defining the campaign exercise constraints and budget."
+      },
+      {
+        "source_id": "scope_1047",
+        "detail": "Eligible scope in Texas for iOS mobile users with max spend USD 120.0."
+      },
+      {
+        "source_id": "scope_1048",
+        "detail": "Ineligible scope in Texas for desktop web users."
+      },
+      {
+        "source_id": "scope_1049",
+        "detail": "Ineligible scope in New York for desktop web users."
+      },
+      {
+        "source_id": "delivery_1905",
+        "detail": "Placement metrics for ad_131 on scope_1047."
+      },
+      {
+        "source_id": "delivery_1906",
+        "detail": "Placement metrics for ad_132 on scope_1047."
+      },
+      {
+        "source_id": "outcome-report_4006",
+        "detail": "Outcome report for ad_131 on scope_1047."
+      },
+      {
+        "source_id": "secondary-report_1974",
+        "detail": "Secondary failure rate report for ad_131 on scope_1047."
+      }
+    ],
+    "rationale": "Budget is allocated entirely to the only eligible scope (scope_1047) and the best-performing eligible ad variant (ad_131), which satisfies the secondary failure rate limit and yields the lowest cost per outcome among eligible candidates. Ineligible scopes (scope_1048 and scope_1049) receive zero budget allocation per strict rules. The total budget of 120 USD is fully allocated to ad_131 on scope_1047."
+  }
+}

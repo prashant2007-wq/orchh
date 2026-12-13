@@ -1,0 +1,539 @@
+{
+  "case_id": "case_10",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-21",
+  "elapsed_ms": 32173,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 4,
+      "placement_metrics_count": 16,
+      "ab_tests_count": 0,
+      "video_segments_count": 32
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 16921,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 14925,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 20420,
+            "prompt": 20420,
+            "candidates": 4337,
+            "total": 24757,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 14925,
+              "tokens": {
+                "input": 20420,
+                "prompt": 20420,
+                "candidates": 4337,
+                "total": 24757,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "JSON parse error: Expecting ',' delimiter: line 490 column 5 (char 11476)"
+      ]
+    },
+    {
+      "step": "llm_plan_attempt_2",
+      "latency_ms": 15242,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 13113,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 20474,
+            "prompt": 20474,
+            "candidates": 3774,
+            "total": 24248,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 13113,
+              "tokens": {
+                "input": 20474,
+                "prompt": 20474,
+                "candidates": 3774,
+                "total": 24248,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_36"
+        },
+        "allocation_usd": 74.0
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_42"
+        },
+        "allocation_usd": 103.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_01"
+        },
+        "spend_usd": 61.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.05,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "unit": "percent",
+          "value": 4.76,
+          "numerator": 1,
+          "denominator": 21,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_36"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.92,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "unit": "percent",
+          "value": 7.14,
+          "numerator": 1,
+          "denominator": 14,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_42"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.57,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "unit": "percent",
+          "value": 6.67,
+          "numerator": 1,
+          "denominator": 15,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_45"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.07,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "unit": "percent",
+          "value": 18.18,
+          "numerator": 6,
+          "denominator": 33,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_01"
+        },
+        "spend_usd": 54.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.18,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "unit": "percent",
+          "value": 5.56,
+          "numerator": 1,
+          "denominator": 18,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_36"
+        },
+        "spend_usd": 59.0,
+        "qualifying_outcomes": 7,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.43,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "unit": "percent",
+          "value": 12.5,
+          "numerator": 1,
+          "denominator": 8,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_42"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.06,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "unit": "percent",
+          "value": 19.05,
+          "numerator": 4,
+          "denominator": 21,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_45"
+        },
+        "spend_usd": 58.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.22,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "unit": "percent",
+          "value": 5.26,
+          "numerator": 1,
+          "denominator": 19,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_43",
+        "scope": {
+          "scope_id": "scope_01"
+        },
+        "spend_usd": 68.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.09,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "unit": "percent",
+          "value": 4.35,
+          "numerator": 1,
+          "denominator": 23,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_43",
+        "scope": {
+          "scope_id": "scope_36"
+        },
+        "spend_usd": 62.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.65,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "unit": "percent",
+          "value": 19.05,
+          "numerator": 4,
+          "denominator": 21,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_43",
+        "scope": {
+          "scope_id": "scope_42"
+        },
+        "spend_usd": 66.0,
+        "qualifying_outcomes": 9,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.33,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "unit": "percent",
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_43",
+        "scope": {
+          "scope_id": "scope_45"
+        },
+        "spend_usd": 63.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.15,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "unit": "percent",
+          "value": 4.76,
+          "numerator": 1,
+          "denominator": 21,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_45",
+        "scope": {
+          "scope_id": "scope_01"
+        },
+        "spend_usd": 59.0,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.27,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "unit": "percent",
+          "value": 18.75,
+          "numerator": 6,
+          "denominator": 32,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_45",
+        "scope": {
+          "scope_id": "scope_36"
+        },
+        "spend_usd": 77.0,
+        "qualifying_outcomes": 9,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.56,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "unit": "percent",
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_45",
+        "scope": {
+          "scope_id": "scope_42"
+        },
+        "spend_usd": 62.0,
+        "qualifying_outcomes": 6,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.33,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "unit": "percent",
+          "value": 14.29,
+          "numerator": 1,
+          "denominator": 7,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_45",
+        "scope": {
+          "scope_id": "scope_45"
+        },
+        "spend_usd": 67.0,
+        "qualifying_outcomes": 22,
+        "parallel": null,
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "unit": "percent",
+          "value": 4.35,
+          "numerator": 1,
+          "denominator": 23,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_10",
+        "detail": "Campaign case ID and parameters."
+      },
+      {
+        "source_id": "scope_36",
+        "detail": "Eligible US Texas market scope with max spend 77.0 USD."
+      },
+      {
+        "source_id": "scope_42",
+        "detail": "Eligible US California market scope with max spend 103.0 USD."
+      },
+      {
+        "source_id": "delivery_162",
+        "detail": "Ad ad_41 delivery metrics in scope_36."
+      },
+      {
+        "source_id": "delivery_154",
+        "detail": "Ad ad_41 delivery metrics in scope_42."
+      }
+    ],
+    "rationale": "Allocations commit the total USD 177.0 budget across eligible US markets (Texas scope_36 and California scope_42) using ad_41, which confirmed meeting the secondary return rate limit of <=8%. Ad_41 in California uses the remaining budget capacity of USD 103.0 fully, while Texas uses USD 74.0 up to its max limit of USD 77.0. All ineligible scopes and non-compliant variants exceeding the return rate limit or pending settlement are excluded."
+  }
+}

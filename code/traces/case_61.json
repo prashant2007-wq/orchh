@@ -1,0 +1,225 @@
+{
+  "case_id": "case_61",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-17",
+  "elapsed_ms": 84144,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 77067,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 75007,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 32949,
+            "prompt": 32949,
+            "candidates": 15598,
+            "total": 56636,
+            "cached": 0,
+            "thoughts": 8089,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 75007,
+              "tokens": {
+                "input": 32949,
+                "prompt": 32949,
+                "candidates": 15598,
+                "total": 56636,
+                "cached": 0,
+                "thoughts": 8089,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "Missing case from batch response"
+      ]
+    },
+    {
+      "step": "llm_plan_repair",
+      "latency_ms": 7044,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 4508,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 11908,
+            "prompt": 11908,
+            "candidates": 1258,
+            "total": 13166,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 4508,
+              "tokens": {
+                "input": 11908,
+                "prompt": 11908,
+                "candidates": 1258,
+                "total": 13166,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1087"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1087"
+        },
+        "spend_usd": 635.16,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.14,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 1.67,
+          "numerator": 6,
+          "denominator": 360,
+          "status": "confirmed",
+          "limit": 5,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1087"
+        },
+        "spend_usd": 635.16,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.14,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 2.27,
+          "numerator": 6,
+          "denominator": 264,
+          "status": "confirmed",
+          "limit": 5,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_164",
+        "scope": {
+          "scope_id": "scope_1088"
+        },
+        "spend_usd": 773.58,
+        "qualifying_outcomes": 114,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.79,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 2.24,
+          "numerator": 18,
+          "denominator": 804,
+          "status": "confirmed",
+          "limit": 5,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_64",
+        "element": "ad_copy",
+        "reference": "New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.",
+        "proposed_change": "Update copy to incorporate a football-season first-app-session explainer to satisfy placement approval criteria.",
+        "reason": "Placement approval requires the shipped creative to use football-season first-app-session explainer.",
+        "source_id": "request"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_61",
+        "detail": "Case ID used for scope and placement evaluation."
+      },
+      {
+        "source_id": "scope_1087",
+        "detail": "Eligible scope in designated area A with max spend 140.0."
+      },
+      {
+        "source_id": "scope_1088",
+        "detail": "Ineligible scope in designated area B."
+      },
+      {
+        "source_id": "ad_63",
+        "detail": "Passing candidate ad variant in scope_1087 with lowest secondary rejection rate (1.67%)."
+      },
+      {
+        "source_id": "ad_64",
+        "detail": "Passing candidate ad variant in scope_1087 with football-season theme and 2.27% rejection rate."
+      },
+      {
+        "source_id": "ad_164",
+        "detail": "Ad variant in ineligible scope_1088."
+      }
+    ],
+    "rationale": "Allocated the full USD 140 budget entirely to ad_63 in scope_1087, as it meets all eligibility criteria and demonstrates superior secondary limit compliance with a 1.67% rejection rate compared to ad_64. Scope_1088 is ineligible and excluded from funding. A creative recommendation is provided for ad_64 to include the football-season first-app-session explainer as required by the placement review."
+  }
+}

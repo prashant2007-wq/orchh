@@ -1,0 +1,540 @@
+{
+  "case_id": "case_11",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-07",
+  "elapsed_ms": 35617,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 4,
+      "placement_metrics_count": 16,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 15231,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 12675,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 15228,
+            "prompt": 15228,
+            "candidates": 3853,
+            "total": 19081,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 12675,
+              "tokens": {
+                "input": 15228,
+                "prompt": 15228,
+                "candidates": 3853,
+                "total": 19081,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "allocations_json[1] (ad_47, scope_96) secondary meets_limit is False, must be true"
+      ]
+    },
+    {
+      "step": "llm_plan_attempt_2",
+      "latency_ms": 20379,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 18332,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 15283,
+            "prompt": 15283,
+            "candidates": 3851,
+            "total": 21615,
+            "cached": 0,
+            "thoughts": 2481,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 18332,
+              "tokens": {
+                "input": 15283,
+                "prompt": 15283,
+                "candidates": 3851,
+                "total": 21615,
+                "cached": 0,
+                "thoughts": 2481,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_17"
+        },
+        "allocation_usd": 78.0
+      },
+      {
+        "ad_variant_id": "ad_48",
+        "scope": {
+          "scope_id": "scope_96"
+        },
+        "allocation_usd": 66.0
+      }
+    ],
+    "unallocated_budget_usd": 56.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_17"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.31,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "percent",
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "limit": 92,
+          "operator": ">=",
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_21"
+        },
+        "spend_usd": 69.0,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.65,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "percent",
+          "value": 96.3,
+          "numerator": 26,
+          "denominator": 27,
+          "status": "confirmed",
+          "limit": 92,
+          "operator": ">=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_44"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.74,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "percent",
+          "value": 95.0,
+          "numerator": 19,
+          "denominator": 20,
+          "status": "confirmed",
+          "limit": 92,
+          "operator": ">=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_96"
+        },
+        "spend_usd": 61.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.36,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "percent",
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "limit": 92,
+          "operator": ">=",
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_17"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.73,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "percent",
+          "value": 93.75,
+          "numerator": 15,
+          "denominator": 16,
+          "status": "confirmed",
+          "limit": 92,
+          "operator": ">=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_21"
+        },
+        "spend_usd": 59.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.81,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "percent",
+          "value": 95.45,
+          "numerator": 21,
+          "denominator": 22,
+          "status": "confirmed",
+          "limit": 92,
+          "operator": ">=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_44"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 1.93,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "percent",
+          "value": 96.43,
+          "numerator": 27,
+          "denominator": 28,
+          "status": "confirmed",
+          "limit": 92,
+          "operator": ">=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_96"
+        },
+        "spend_usd": 81.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.26,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "percent",
+          "value": 82.61,
+          "numerator": 19,
+          "denominator": 23,
+          "status": "confirmed",
+          "limit": 92,
+          "operator": ">=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_48",
+        "scope": {
+          "scope_id": "scope_17"
+        },
+        "spend_usd": 81.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.05,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "percent",
+          "value": 80.0,
+          "numerator": 20,
+          "denominator": 25,
+          "status": "confirmed",
+          "limit": 92,
+          "operator": ">=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_48",
+        "scope": {
+          "scope_id": "scope_21"
+        },
+        "spend_usd": 58.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.64,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "percent",
+          "value": 95.65,
+          "numerator": 22,
+          "denominator": 23,
+          "status": "confirmed",
+          "limit": 92,
+          "operator": ">=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_48",
+        "scope": {
+          "scope_id": "scope_44"
+        },
+        "spend_usd": 82.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.73,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "percent",
+          "value": 95.65,
+          "numerator": 22,
+          "denominator": 23,
+          "status": "confirmed",
+          "limit": 92,
+          "operator": ">=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_48",
+        "scope": {
+          "scope_id": "scope_96"
+        },
+        "spend_usd": 74.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.62,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "percent",
+          "value": 94.12,
+          "numerator": 16,
+          "denominator": 17,
+          "status": "confirmed",
+          "limit": 92,
+          "operator": ">=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_49",
+        "scope": {
+          "scope_id": "scope_17"
+        },
+        "spend_usd": 68.0,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.8,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "percent",
+          "value": 90.91,
+          "numerator": 10,
+          "denominator": 11,
+          "status": "confirmed",
+          "limit": 92,
+          "operator": ">=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_49",
+        "scope": {
+          "scope_id": "scope_21"
+        },
+        "spend_usd": 77.0,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.75,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "percent",
+          "value": 80.0,
+          "numerator": 28,
+          "denominator": 35,
+          "status": "confirmed",
+          "limit": 92,
+          "operator": ">=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_49",
+        "scope": {
+          "scope_id": "scope_44"
+        },
+        "spend_usd": 77.0,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.57,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "percent",
+          "value": 81.08,
+          "numerator": 30,
+          "denominator": 37,
+          "status": "confirmed",
+          "limit": 92,
+          "operator": ">=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_49",
+        "scope": {
+          "scope_id": "scope_96"
+        },
+        "spend_usd": 77.0,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.7,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "unit": "percent",
+          "value": 90.91,
+          "numerator": 10,
+          "denominator": 11,
+          "status": "confirmed",
+          "limit": 92,
+          "operator": ">=",
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_17",
+        "detail": "Northeast US eligible scope for Facebook feed mobile iOS."
+      },
+      {
+        "source_id": "scope_96",
+        "detail": "West Coast US eligible scope for Facebook feed mobile Android."
+      },
+      {
+        "source_id": "ad_47",
+        "detail": "Ad variant passing secondary limit on scope_17."
+      },
+      {
+        "source_id": "ad_48",
+        "detail": "Ad variant passing secondary limit on scope_96."
+      }
+    ],
+    "rationale": "The volume leader in the Northeast scope (ad_48) achieved 20 downloads but recorded an 80.0% delivery-success rate, resulting in a 12.0 percentage-point gap below the 92% contract floor. Budget is allocated exclusively to the qualifying placements that meet the secondary limit: ad_47 on scope_17 ($78.0) and ad_48 on scope_96 ($66.0). The remaining $56.0 is left unallocated as unsupported budget."
+  }
+}

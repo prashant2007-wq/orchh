@@ -1,0 +1,137 @@
+{
+  "case_id": "case_635",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-11",
+  "elapsed_ms": 5295,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 1,
+      "placement_metrics_count": 2,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 5289,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 3129,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 10915,
+            "prompt": 10915,
+            "candidates": 842,
+            "total": 11757,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 3129,
+              "tokens": {
+                "input": 10915,
+                "prompt": 10915,
+                "candidates": 842,
+                "total": 11757,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_654"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_654"
+        },
+        "spend_usd": 106.94,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.09,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "percent",
+          "value": 10.53,
+          "numerator": 10,
+          "denominator": 95,
+          "status": "confirmed",
+          "limit": 12,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_654"
+        },
+        "spend_usd": 106.94,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.91,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "percent",
+          "value": 9.82,
+          "numerator": 11,
+          "denominator": 112,
+          "status": "confirmed",
+          "limit": 12,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_654",
+        "detail": "Eligible scope for US Northeast LinkedIn mobile iOS audience."
+      },
+      {
+        "source_id": "delivery_1312",
+        "detail": "Placement metrics for ad_139 on scope_654 showing 21 confirmed outcomes and $5.09 cost per outcome."
+      },
+      {
+        "source_id": "delivery_1313",
+        "detail": "Placement metrics for ad_140 on scope_654 showing 12 confirmed outcomes, $8.91 cost per outcome, and a max spend ceiling of $65.0."
+      }
+    ],
+    "rationale": "Allocated the full remaining $130 budget entirely to ad_139 on scope_654 because it achieved a superior cost per outcome ($5.09 vs $8.91) and met the secondary verification limit with 21 confirmed outcomes (exceeding the requirement of at least 10). Ad_140 was bypassed for the final injection due to a tighter max spend limit of $65.0 and higher cost per outcome. All metrics are fully confirmed and respect eligible delivery rules."
+  }
+}

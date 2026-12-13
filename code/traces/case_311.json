@@ -1,0 +1,134 @@
+{
+  "case_id": "case_311",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "elapsed_ms": 84527,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 1,
+      "placement_metrics_count": 2,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 84456,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 81695,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 32438,
+            "prompt": 32438,
+            "candidates": 15931,
+            "total": 59660,
+            "cached": 0,
+            "thoughts": 11291,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 81695,
+              "tokens": {
+                "input": 32438,
+                "prompt": 32438,
+                "candidates": 15931,
+                "total": 59660,
+                "cached": 0,
+                "thoughts": 11291,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_311",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_486"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 60.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_486"
+        },
+        "spend_usd": 104.7,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "percent",
+          "value": 7.28,
+          "numerator": 11,
+          "denominator": 151,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_486"
+        },
+        "spend_usd": 104.7,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.47,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "unit": "percent",
+          "value": 8.14,
+          "numerator": 7,
+          "denominator": 86,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_2182",
+        "detail": "Confirmed outcome for ad_132 on scope_486"
+      },
+      {
+        "source_id": "secondary-report_1124",
+        "detail": "Confirmed failure rate for ad_132 on scope_486"
+      }
+    ],
+    "rationale": "Allocate $60.0 to ad_132 on scope_486 up to its ad spend limit, leaving the remaining $60 unallocated because ad_131's primary outcome report is pending as of the 2026-08-25 cutoff."
+  }
+}

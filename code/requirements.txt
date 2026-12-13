@@ -1,0 +1,2 @@
+# Python 3.10+ standard library only for core agent & evaluator
+# Requires Gemini CLI (`gemini`) authenticated on PATH for LLM & multimodal VLM calls

@@ -1,0 +1,323 @@
+{
+  "case_id": "case_459",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "elapsed_ms": 200644,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 3,
+      "placement_metrics_count": 4,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 43732,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 4,
+            "totalErrors": 1,
+            "totalLatencyMs": 6863,
+            "errorsByType": {
+              "Error": 1
+            }
+          },
+          "tokens": {
+            "input": 12137,
+            "prompt": 23459,
+            "candidates": 106,
+            "total": 24085,
+            "cached": 11322,
+            "thoughts": 520,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 4,
+              "totalErrors": 1,
+              "totalLatencyMs": 6863,
+              "tokens": {
+                "input": 12137,
+                "prompt": 23459,
+                "candidates": 106,
+                "total": 24085,
+                "cached": 11322,
+                "thoughts": 520,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "Missing case from batch response"
+      ]
+    },
+    {
+      "step": "llm_plan_repair",
+      "latency_ms": 25105,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 23047,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 5153,
+            "prompt": 12420,
+            "candidates": 2164,
+            "total": 21352,
+            "cached": 7267,
+            "thoughts": 6768,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 23047,
+              "tokens": {
+                "input": 5153,
+                "prompt": 12420,
+                "candidates": 2164,
+                "total": 21352,
+                "cached": 7267,
+                "thoughts": 6768,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1306"
+        },
+        "allocation_usd": 110.0
+      }
+    ],
+    "unallocated_budget_usd": 30.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1305"
+        },
+        "spend_usd": 69.93,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "status": "unavailable",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1306"
+        },
+        "spend_usd": 74.04,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.29,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 4.65,
+          "numerator": 2,
+          "denominator": 43,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_1306"
+        },
+        "spend_usd": 74.04,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.4,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 6.38,
+          "numerator": 3,
+          "denominator": 47,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_1307"
+        },
+        "spend_usd": 87.21,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.63,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.26,
+          "numerator": 5,
+          "denominator": 95,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "element": "ad_copy",
+        "reference": "Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+        "proposed_change": "Test alternative opening copy focusing on platform engineering leadership and architectural debt while preserving PDF, CTA, and placement.",
+        "reason": "Evaluate opening-copy performance for the supported US general guide within the February 25 deadline using the Accelerated slot quote.",
+        "source_id": "ad-limit_701"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_24",
+          "ad_27"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "media_path",
+          "cta",
+          "placement",
+          "scope_id"
+        ],
+        "decision_rule": "Select the ad variant with the lowest cost per qualifying outcome meeting the failed guide delivery rate limit (<=8%) by the February 25 readout.",
+        "estimated_cost_usd": 22.0,
+        "available_for_test_usd": 30.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_459",
+        "detail": "Campaign request and constraints for case_459."
+      },
+      {
+        "source_id": "scope_1306",
+        "detail": "Eligible US platform engineering leads scope for ad allocation and testing."
+      },
+      {
+        "source_id": "scope_1305",
+        "detail": "Ineligible US scope for ad_24 placement metrics."
+      },
+      {
+        "source_id": "scope_1307",
+        "detail": "Ineligible Canada scope for ad_25 placement metrics."
+      },
+      {
+        "source_id": "ad-limit_701",
+        "detail": "Slot quotes and delivery parameters for Standard ($28) and Accelerated ($22) test options."
+      },
+      {
+        "source_id": "ad_24",
+        "detail": "Supported US general guide ad variant with confirmed performance on scope_1306."
+      },
+      {
+        "source_id": "ad_25",
+        "detail": "FinServ ad variant performance on scopes 1306 and 1307."
+      },
+      {
+        "source_id": "ad_27",
+        "detail": "Alternative copy ad variant for opening-copy test."
+      },
+      {
+        "source_id": "delivery_2271",
+        "detail": "Delivery record for ad_24 on scope_1306."
+      },
+      {
+        "source_id": "delivery_2272",
+        "detail": "Delivery record for ad_25 on scope_1306."
+      },
+      {
+        "source_id": "delivery_2273",
+        "detail": "Delivery record for ad_25 on scope_1307."
+      },
+      {
+        "source_id": "delivery_2274",
+        "detail": "Delivery record for ad_24 on scope_1305."
+      },
+      {
+        "source_id": "outcome-report_4771",
+        "detail": "Outcome report for ad_24 on scope_1306."
+      },
+      {
+        "source_id": "outcome-report_4773",
+        "detail": "Outcome report for ad_25 on scope_1306."
+      },
+      {
+        "source_id": "outcome-report_4775",
+        "detail": "Outcome report for ad_25 on scope_1307."
+      },
+      {
+        "source_id": "secondary-report_2296",
+        "detail": "Secondary metric report for ad_24 on scope_1306."
+      },
+      {
+        "source_id": "secondary-report_2297",
+        "detail": "Secondary metric report for ad_25 on scope_1306."
+      },
+      {
+        "source_id": "secondary-report_2298",
+        "detail": "Secondary metric report for ad_25 on scope_1307."
+      }
+    ],
+    "rationale": "Allocated USD 110.0 to the supported US general guide (ad_24 on scope_1306) and left USD 30.0 unallocated to fund the Accelerated opening-copy test ($22 total). The Accelerated slot successfully meets both the budget and the February 25 deadline (finishing on February 25), whereas the Standard slot exceeds the deadline. All placements maintain the required PDF, CTA, and placement while satisfying the secondary failed guide delivery rate limit (<=8%)."
+  }
+}

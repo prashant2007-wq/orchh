@@ -1,0 +1,213 @@
+{
+  "case_id": "case_129",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-18",
+  "elapsed_ms": 50133,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 1,
+      "placement_metrics_count": 2,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 43732,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 4,
+            "totalErrors": 1,
+            "totalLatencyMs": 6863,
+            "errorsByType": {
+              "Error": 1
+            }
+          },
+          "tokens": {
+            "input": 12137,
+            "prompt": 23459,
+            "candidates": 106,
+            "total": 24085,
+            "cached": 11322,
+            "thoughts": 520,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 4,
+              "totalErrors": 1,
+              "totalLatencyMs": 6863,
+              "tokens": {
+                "input": 12137,
+                "prompt": 23459,
+                "candidates": 106,
+                "total": 24085,
+                "cached": 11322,
+                "thoughts": 520,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "Missing case from batch response"
+      ]
+    },
+    {
+      "step": "llm_plan_repair",
+      "latency_ms": 6370,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 3825,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 11287,
+            "prompt": 11287,
+            "candidates": 1068,
+            "total": 12355,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 3825,
+              "tokens": {
+                "input": 11287,
+                "prompt": 11287,
+                "candidates": 1068,
+                "total": 12355,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_383"
+        },
+        "allocation_usd": 70.0
+      }
+    ],
+    "unallocated_budget_usd": 70.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_383"
+        },
+        "spend_usd": 108.27,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.83,
+          "numerator": 7,
+          "denominator": 120,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_383"
+        },
+        "spend_usd": 108.27,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.84,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.83,
+          "numerator": 6,
+          "denominator": 103,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_129",
+        "detail": "Case ID for the campaign execution request."
+      },
+      {
+        "source_id": "scope_383",
+        "detail": "Scope ID for US iOS Instagram feed audience."
+      },
+      {
+        "source_id": "delivery_896",
+        "detail": "Delivery line for ad_24 with pending outcomes."
+      },
+      {
+        "source_id": "delivery_897",
+        "detail": "Delivery line for ad_25 with confirmed outcomes."
+      },
+      {
+        "source_id": "ad-limit_84",
+        "detail": "Max spend limit of 70.0 USD for ad_25."
+      },
+      {
+        "source_id": "outcome-report_1819",
+        "detail": "Outcome report confirming 11 outcomes for ad_25."
+      },
+      {
+        "source_id": "outcome-report_1820",
+        "detail": "Outcome report for ad_24 showing pending status."
+      },
+      {
+        "source_id": "secondary-report_965",
+        "detail": "Secondary metric report for ad_24."
+      },
+      {
+        "source_id": "secondary-report_966",
+        "detail": "Secondary metric report for ad_25."
+      },
+      {
+        "source_id": "ad_24",
+        "detail": "Ad variant 24."
+      },
+      {
+        "source_id": "ad_25",
+        "detail": "Ad variant 25."
+      }
+    ],
+    "rationale": "Ad variant ad_25 meets all limit requirements with 11 confirmed outcomes (exceeding the minimum requirement of 9) and a cost of $9.84 per outcome, up to its effective max spend cap of $70.00. Ad variant ad_24 has pending outcomes and cannot be funded since confirmed outcomes are required. The remaining $70.00 of the $140.00 budget is left unallocated due to the ad limit capacity cap."
+  }
+}

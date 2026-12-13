@@ -1,0 +1,155 @@
+{
+  "case_id": "case_318",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-07",
+  "elapsed_ms": 78120,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 1,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 78088,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 75976,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 28307,
+            "prompt": 34438,
+            "candidates": 14956,
+            "total": 59427,
+            "cached": 6131,
+            "thoughts": 10033,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 75976,
+              "tokens": {
+                "input": 28307,
+                "prompt": 34438,
+                "candidates": 14956,
+                "total": 59427,
+                "cached": 6131,
+                "thoughts": 10033,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_318",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_154",
+        "scope": {
+          "scope_id": "scope_156"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_154",
+        "scope": {
+          "scope_id": "scope_156"
+        },
+        "spend_usd": 574.98,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.83,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "unit": "percent",
+          "value": 6.9,
+          "numerator": 48,
+          "denominator": 696,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_156"
+        },
+        "spend_usd": 574.98,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.71,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "unit": "percent",
+          "value": 7.02,
+          "numerator": 32,
+          "denominator": 456,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_157"
+        },
+        "spend_usd": 488.7,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.71,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "unit": "percent",
+          "value": 6.9,
+          "numerator": 36,
+          "denominator": 522,
+          "status": "confirmed",
+          "limit": 8.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_568",
+        "detail": "Delivered ad_154 with confirmed cost per outcome of $3.83 and valid secondary rate."
+      }
+    ],
+    "rationale": "Allocated the full $155 budget to ad_154 in scope_156 as it achieved the lowest confirmed cost per outcome ($3.83) while meeting the invalid estimate rate limit. Scope_157 is ineligible. Ad_37 was outperformed by ad_154 in this California Google Display placement."
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "case_id": "case_598",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "elapsed_ms": 31308,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 24047,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 21940,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 12448,
+            "prompt": 12448,
+            "candidates": 2229,
+            "total": 20360,
+            "cached": 0,
+            "thoughts": 5683,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 21940,
+              "tokens": {
+                "input": 12448,
+                "prompt": 12448,
+                "candidates": 2229,
+                "total": 20360,
+                "cached": 0,
+                "thoughts": 5683,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "Aggregate allocations in scope_303 ($109.0) exceed scope max_spend_usd ($106.0)"
+      ]
+    },
+    {
+      "step": "llm_plan_attempt_2",
+      "latency_ms": 6884,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 4861,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 12505,
+            "prompt": 12505,
+            "candidates": 1398,
+            "total": 13903,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 4861,
+              "tokens": {
+                "input": 12505,
+                "prompt": 12505,
+                "candidates": 1398,
+                "total": 13903,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "allocation_usd": 60.0
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_304"
+        },
+        "allocation_usd": 82.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 6.38,
+          "numerator": 3,
+          "denominator": 47,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.7,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 12.73,
+          "numerator": 7,
+          "denominator": 55,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_304"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.14,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 6.82,
+          "numerator": 3,
+          "denominator": 44,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_153",
+        "element": "ad_copy",
+        "reference": "Check your iPhone model before choosing a Stack Leatherette color.",
+        "proposed_change": "Lead explicitly with device compatibility instructions before color selection in creative copy.",
+        "reason": "Addresses user request to test whether leading with compatibility improves conversion and reduces returns.",
+        "source_id": null
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_33",
+          "ad_153"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "media",
+          "scope_id"
+        ],
+        "decision_rule": "Switch rollout allocation to the leading-with-compatibility creative if cost per outcome is lower and return rate meets the 10% limit.",
+        "estimated_cost_usd": 56.0,
+        "available_for_test_usd": 65.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_774",
+        "detail": "Ad 33 in scope 303 delivery record showing $5.0 cost per outcome and 6.38% return rate."
+      },
+      {
+        "source_id": "delivery_775",
+        "detail": "Ad 34 in scope 304 delivery record showing $7.14 cost per outcome and 6.82% return rate."
+      },
+      {
+        "source_id": "delivery_776",
+        "detail": "Ad 34 in scope 303 delivery record showing failed secondary limit (12.73% return rate)."
+      },
+      {
+        "source_id": "ad-limit_34",
+        "detail": "Ad limit capping ad_33 spend at $60.0 in scope_303."
+      }
+    ],
+    "rationale": "Rollout budget is allocated strictly to passing placements in Mumbai (ad_33 in scope_303 up to its $60 cap) and Delhi NCR (ad_34 in scope_304 up to its $82 cap), respecting all scope and ad spending limits. The remaining $65 unallocated budget supports a proposed A/B test in Mumbai testing compatibility-led copy with $56 estimated cost, fitting within the deadline and budget constraints."
+  }
+}

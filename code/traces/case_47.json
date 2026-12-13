@@ -1,0 +1,176 @@
+{
+  "case_id": "case_47",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-10",
+  "elapsed_ms": 62309,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 1,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 62276,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 60243,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 35657,
+            "prompt": 66305,
+            "candidates": 16247,
+            "total": 82552,
+            "cached": 30648,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 60243,
+              "tokens": {
+                "input": 35657,
+                "prompt": 66305,
+                "candidates": 16247,
+                "total": 82552,
+                "cached": 30648,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_47",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_162",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_162",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "spend_usd": 453.12,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.36,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "unit": "percent",
+          "value": 10.75,
+          "numerator": 40,
+          "denominator": 372,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "spend_usd": 453.12,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.44,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "unit": "percent",
+          "value": 11.24,
+          "numerator": 40,
+          "denominator": 356,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_178"
+        },
+        "spend_usd": 385.16,
+        "qualifying_outcomes": 124,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.11,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "unit": "percent",
+          "value": 11.11,
+          "numerator": 44,
+          "denominator": 396,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_162",
+        "element": "ad_copy",
+        "reference": "ad_58",
+        "proposed_change": "Added an opening line to the existing ad copy.",
+        "reason": "Successfully reduced cost per outcome from $9.44 to $4.36 while maintaining failure rate within limits.",
+        "source_id": "delivery_600"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_47",
+        "estimated_cost_usd": 906.24,
+        "available_for_test_usd": 280.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_600",
+        "detail": "Ad_162 delivery showing confirmed cost per outcome of $4.36."
+      },
+      {
+        "source_id": "delivery_599",
+        "detail": "Ad_58 control delivery showing cost per outcome of $9.44."
+      }
+    ],
+    "rationale": "Allocated full $135 to eligible scope_177 using ad_162, which outperforms control ad_58 ($4.36 vs $9.44 cost per outcome). Scope 178 is ineligible. The single creative edit adding an opening line to ad copy is credited with improving performance."
+  }
+}

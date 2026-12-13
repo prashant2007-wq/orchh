@@ -1,0 +1,150 @@
+{
+  "case_id": "case_333",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "elapsed_ms": 44452,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 2,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 44343,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 42307,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 35583,
+            "prompt": 66907,
+            "candidates": 11803,
+            "total": 78710,
+            "cached": 31324,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 42307,
+              "tokens": {
+                "input": 35583,
+                "prompt": 66907,
+                "candidates": 11803,
+                "total": 78710,
+                "cached": 31324,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_333",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1413"
+        },
+        "allocation_usd": 85.0
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1414"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1413"
+        },
+        "spend_usd": 677.65,
+        "qualifying_outcomes": 130,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.21,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "percent",
+          "value": 8.0,
+          "numerator": 30,
+          "denominator": 375,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1414"
+        },
+        "spend_usd": 677.65,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.78,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "percent",
+          "value": 9.09,
+          "numerator": 15,
+          "denominator": 165,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "headline / first sentence",
+        "reference": "ad_72",
+        "proposed_change": "Show the correct parlour name first in the creative headline.",
+        "reason": "Addresses the draft creative question 'would showing the correct parlour name first reduce location errors?'",
+        "source_id": null
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_550",
+        "detail": "Effective max spend USD 85.0 for ad_72 on scope_1413."
+      },
+      {
+        "source_id": "ad-limit_551",
+        "detail": "Effective max spend USD 65.0 for ad_71 on scope_1414."
+      }
+    ],
+    "rationale": "Allocated USD 85 to ad_72 (scope_1413) and USD 65 to ad_71 (scope_1414), totaling exactly USD 150 in accordance with individual ad limits and the current shared cap (USD 135 effective 2026-05-18 combined with respective max spend limits)."
+  }
+}

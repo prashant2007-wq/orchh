@@ -1,0 +1,153 @@
+{
+  "case_id": "case_443",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-16",
+  "elapsed_ms": 13484,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 2,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 13480,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 11275,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 11403,
+            "prompt": 11403,
+            "candidates": 1027,
+            "total": 15753,
+            "cached": 0,
+            "thoughts": 3323,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 11275,
+              "tokens": {
+                "input": 11403,
+                "prompt": 11403,
+                "candidates": 1027,
+                "total": 15753,
+                "cached": 0,
+                "thoughts": 3323,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_923"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_923"
+        },
+        "spend_usd": 986.15,
+        "qualifying_outcomes": 231,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.27,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 2.54,
+          "numerator": 18,
+          "denominator": 708,
+          "status": "confirmed",
+          "limit": 5,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_924"
+        },
+        "spend_usd": 986.15,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.98,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "unit": "percent",
+          "value": 1.92,
+          "numerator": 18,
+          "denominator": 936,
+          "status": "confirmed",
+          "limit": 5,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_443",
+        "detail": "Campaign evaluation request and brief for campaign_14"
+      },
+      {
+        "source_id": "ad-limit_347",
+        "detail": "Ad limit for ad_63 in scope_923 with max spend of USD 140.0"
+      },
+      {
+        "source_id": "ad-limit_349",
+        "detail": "Ad limit for ad_64 in scope_924 with max spend of USD 70.0"
+      },
+      {
+        "source_id": "outcome-report_3626",
+        "detail": "Outcome report confirming 231 qualifying outcomes for ad_63 in scope_923"
+      },
+      {
+        "source_id": "secondary-report_1794",
+        "detail": "Secondary report confirming install eligibility rejection rate of 2.54% for ad_63 in scope_923"
+      },
+      {
+        "source_id": "outcome-report_3628",
+        "detail": "Outcome report confirming 165 qualifying outcomes for ad_64 in scope_924"
+      },
+      {
+        "source_id": "secondary-report_1795",
+        "detail": "Secondary report confirming install eligibility rejection rate of 1.92% for ad_64 in scope_924"
+      }
+    ],
+    "rationale": "To optimize for the lowest cost per eligible first app open, the entire USD 140 budget is allocated to ad_63 in scope_923, which delivers a superior cost efficiency of $4.27 per outcome compared to ad_64's $5.98. Both placements comfortably meet the secondary install eligibility rejection rate limit of 5%. Ad_64 receives zero allocation as scope_923 fully absorbs the $140 budget while providing a better primary return."
+  }
+}

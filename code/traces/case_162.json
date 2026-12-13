@@ -1,0 +1,168 @@
+{
+  "case_id": "case_162",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "elapsed_ms": 84107,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 84059,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 81893,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 32941,
+            "prompt": 32941,
+            "candidates": 15100,
+            "total": 59392,
+            "cached": 0,
+            "thoughts": 11351,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 81893,
+              "tokens": {
+                "input": 32941,
+                "prompt": 32941,
+                "candidates": 15100,
+                "total": 59392,
+                "cached": 0,
+                "thoughts": 11351,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_162",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1146"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_1147"
+        },
+        "spend_usd": 515.28,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.77,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 16.04,
+          "numerator": 85,
+          "denominator": 530,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1146"
+        },
+        "spend_usd": 455.64,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.33,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 14.0,
+          "numerator": 42,
+          "denominator": 300,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1146"
+        },
+        "spend_usd": 455.64,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.33,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 14.29,
+          "numerator": 39,
+          "denominator": 273,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "element": "caption and button",
+        "reference": "ad-limit_686",
+        "proposed_change": "Retain Learn More CTA and caption asking how the exact electric trim fits a route while keeping generic Kangoo Van title in imagery",
+        "reason": "Meets consideration page signed conditions for Greater London slot.",
+        "source_id": "ad-limit_686"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_4310",
+        "detail": "Confirmed outcomes for ad_75 on scope_1146"
+      },
+      {
+        "source_id": "secondary-report_2107",
+        "detail": "Confirmed secondary metric for ad_75 on scope_1146"
+      }
+    ],
+    "rationale": "Allocated the full budget of 155.0 USD to ad_75 on scope_1146, which matches the signed consideration page conditions using the 'Learn More' CTA and required caption framing. Both ad_75 and ad_76 share identical performance, but ad_75 is selected per consideration alignment."
+  }
+}

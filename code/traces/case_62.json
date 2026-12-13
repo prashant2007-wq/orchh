@@ -1,0 +1,134 @@
+{
+  "case_id": "case_62",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-07",
+  "elapsed_ms": 82294,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 2,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 82263,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 80192,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 35952,
+            "prompt": 35952,
+            "candidates": 16766,
+            "total": 62565,
+            "cached": 0,
+            "thoughts": 9847,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 80192,
+              "tokens": {
+                "input": 35952,
+                "prompt": 35952,
+                "candidates": 16766,
+                "total": 62565,
+                "cached": 0,
+                "thoughts": 9847,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_62",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_675"
+        },
+        "allocation_usd": 62.0
+      }
+    ],
+    "unallocated_budget_usd": 63.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_674"
+        },
+        "spend_usd": 447.55,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.07,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 9.72,
+          "numerator": 70,
+          "denominator": 720,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_675"
+        },
+        "spend_usd": 447.55,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.59,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "unit": "percent",
+          "value": 10.34,
+          "numerator": 60,
+          "denominator": 580,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_1345",
+        "detail": "Northeast placement delivery metrics and ad limit of 0.0 spend clearance."
+      },
+      {
+        "source_id": "delivery_1346",
+        "detail": "West Coast placement delivery metrics with approved backup capacity of 62.0 USD."
+      }
+    ],
+    "rationale": "Allocated 62.0 USD to ad_136 on scope_675 up to its effective max spend limit. Ad_135 on scope_674 has an effective max spend of 0.0 due to updated worker slot approvals and cannot be funded. The remaining 63.0 USD of the 125.0 USD budget is left unallocated."
+  }
+}

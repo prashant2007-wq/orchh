@@ -1,0 +1,188 @@
+{
+  "case_id": "case_639",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "elapsed_ms": 29455,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 3,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 1,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 29445,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 27202,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 14902,
+            "prompt": 14902,
+            "candidates": 3612,
+            "total": 24900,
+            "cached": 0,
+            "thoughts": 6386,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 27202,
+              "tokens": {
+                "input": 14902,
+                "prompt": 14902,
+                "candidates": 3612,
+                "total": 24900,
+                "cached": 0,
+                "thoughts": 6386,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_639",
+    "allocations_json": [],
+    "unallocated_budget_usd": 150.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "spend_usd": 115.62,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.28,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "percent",
+          "value": 8.41,
+          "numerator": 9,
+          "denominator": 107,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "spend_usd": 115.62,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.23,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "percent",
+          "value": 9.17,
+          "numerator": 10,
+          "denominator": 109,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1456"
+        },
+        "spend_usd": 98.27,
+        "qualifying_outcomes": 32,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.07,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "unit": "percent",
+          "value": 8.87,
+          "numerator": 11,
+          "denominator": 124,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_639",
+        "changed_element": "Primary ad copy language from English to Marathi (ad_71 vs ad_188)",
+        "arms": [
+          {
+            "arm_id": "arm_01",
+            "ad_ids": [
+              "ad_71"
+            ],
+            "spend_usd": 115.62,
+            "qualifying_outcomes": 16,
+            "primary": {
+              "name": "cost_per_outcome",
+              "unit": "USD",
+              "value": 7.23,
+              "status": "confirmed"
+            },
+            "meets_limit": true
+          },
+          {
+            "arm_id": "arm_02",
+            "ad_ids": [
+              "ad_188"
+            ],
+            "spend_usd": 115.62,
+            "qualifying_outcomes": 27,
+            "primary": {
+              "name": "cost_per_outcome",
+              "unit": "USD",
+              "value": 4.28,
+              "status": "confirmed"
+            },
+            "meets_limit": true
+          }
+        ]
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2473",
+        "detail": "Nashik Facebook feed delivery metrics for ad_188"
+      },
+      {
+        "source_id": "ab-test_639",
+        "detail": "Historical A/B test isolating language variant impact"
+      }
+    ],
+    "rationale": "Left the entire USD 150 budget unallocated because production rules require the storefront image to run in full without cropping, yet the asset displays an incorrect store address for Panchvati, Nashik. Since no alternate artwork or crop is approved for this flight, spending cannot be authorized. The historical test isolated that Marathi copy outperforms English copy."
+  }
+}

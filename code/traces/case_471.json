@@ -1,0 +1,275 @@
+{
+  "case_id": "case_471",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-16",
+  "elapsed_ms": 183369,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 1,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 85334,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 83180,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 33685,
+            "prompt": 33685,
+            "candidates": 15266,
+            "total": 60578,
+            "cached": 0,
+            "thoughts": 11627,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 83180,
+              "tokens": {
+                "input": 33685,
+                "prompt": 33685,
+                "candidates": 15266,
+                "total": 60578,
+                "cached": 0,
+                "thoughts": 11627,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "Missing case from batch response"
+      ]
+    },
+    {
+      "step": "llm_plan_repair",
+      "latency_ms": 7599,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 5544,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 5904,
+            "prompt": 13399,
+            "candidates": 1735,
+            "total": 15134,
+            "cached": 7495,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 5544,
+              "tokens": {
+                "input": 5904,
+                "prompt": 13399,
+                "candidates": 1735,
+                "total": 15134,
+                "cached": 7495,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_152"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_152"
+        },
+        "spend_usd": 981.6,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.33,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 9.2,
+          "numerator": 64,
+          "denominator": 696,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_152"
+        },
+        "spend_usd": 981.6,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 8.76,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 8.74,
+          "numerator": 72,
+          "denominator": 824,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_153"
+        },
+        "spend_usd": 834.4,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.73,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 9.32,
+          "numerator": 88,
+          "denominator": 944,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_153",
+        "element": "Ad copy opening",
+        "reference": "Check your iPhone model before choosing a Stack Leatherette color.",
+        "proposed_change": "Maintain the current winning creative edit in Mumbai featuring the model-check opening line.",
+        "reason": "Outperforms control variant ad_33 with a lower cost per retained eligible case order (USD 5.33 vs USD 8.76) while remaining well within the 10% return rate limit.",
+        "source_id": "ab-test_471"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_471",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad_copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Variant ad_153 (Arm B) achieved a superior cost per retained eligible case order of USD 5.33 compared to control ad_33 at USD 8.76, while successfully meeting the secondary return rate limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_471",
+        "detail": "Campaign case ID and main question regarding retained eligible case orders in Mumbai."
+      },
+      {
+        "source_id": "scope_152",
+        "detail": "Eligible scope in Mumbai for ad variants ad_153 and ad_33."
+      },
+      {
+        "source_id": "scope_153",
+        "detail": "Ineligible scope in Delhi NCR for ad variant ad_34."
+      },
+      {
+        "source_id": "delivery_562",
+        "detail": "Delivery metrics for ad_153 in Mumbai."
+      },
+      {
+        "source_id": "delivery_561",
+        "detail": "Delivery metrics for ad_33 in Mumbai."
+      },
+      {
+        "source_id": "delivery_563",
+        "detail": "Delivery metrics for ad_34 in Delhi NCR."
+      },
+      {
+        "source_id": "outcome-report_1180",
+        "detail": "Qualifying outcomes report for ad_153."
+      },
+      {
+        "source_id": "outcome-report_1178",
+        "detail": "Qualifying outcomes report for ad_33."
+      },
+      {
+        "source_id": "outcome-report_1182",
+        "detail": "Qualifying outcomes report for ad_34."
+      },
+      {
+        "source_id": "secondary-report_652",
+        "detail": "Secondary return rate report for ad_153."
+      },
+      {
+        "source_id": "secondary-report_651",
+        "detail": "Secondary return rate report for ad_33."
+      },
+      {
+        "source_id": "secondary-report_653",
+        "detail": "Secondary return rate report for ad_34."
+      },
+      {
+        "source_id": "ab-test_471",
+        "detail": "A/B test comparing control ad_33 and creative edit ad_153 in Mumbai."
+      }
+    ],
+    "rationale": "The entire USD 150 budget is allocated to ad_153 in scope_152 (Mumbai), which successfully passed the A/B test against control ad_33 with a lower cost per retained eligible case order (USD 5.33) and met the secondary return rate limit of 10%. Scope_153 (Delhi NCR) is ineligible and receives zero budget allocation. All available placement metrics and outcome reports confirm adherence to project constraints and cutoff rules."
+  }
+}

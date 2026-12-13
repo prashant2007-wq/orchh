@@ -1,0 +1,502 @@
+{
+  "case_id": "case_27",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-27",
+  "elapsed_ms": 14709,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 4,
+      "placement_metrics_count": 16,
+      "ab_tests_count": 0,
+      "video_segments_count": 16
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 14704,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 12783,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 17446,
+            "prompt": 17446,
+            "candidates": 3770,
+            "total": 21216,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 12783,
+              "tokens": {
+                "input": 17446,
+                "prompt": 17446,
+                "candidates": 3770,
+                "total": 21216,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_26"
+        },
+        "allocation_usd": 84.0
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_07"
+        },
+        "allocation_usd": 86.0
+      }
+    ],
+    "unallocated_budget_usd": 27.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_07"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 536.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 6.67,
+          "numerator": 1,
+          "denominator": 15,
+          "status": "confirmed",
+          "limit": 7,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_120"
+        },
+        "spend_usd": 81.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 759.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 4.76,
+          "numerator": 1,
+          "denominator": 21,
+          "status": "confirmed",
+          "limit": 7,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_26"
+        },
+        "spend_usd": 70.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 434.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "limit": 7,
+          "operator": "<=",
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_49"
+        },
+        "spend_usd": 71.0,
+        "qualifying_outcomes": 23,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 895.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 4.17,
+          "numerator": 1,
+          "denominator": 24,
+          "status": "confirmed",
+          "limit": 7,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_07"
+        },
+        "spend_usd": 68.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 688.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 18.18,
+          "numerator": 4,
+          "denominator": 22,
+          "status": "confirmed",
+          "limit": 7,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_120"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 29,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 1154.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 19.44,
+          "numerator": 7,
+          "denominator": 36,
+          "status": "confirmed",
+          "limit": 7,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_26"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 620.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 5.88,
+          "numerator": 1,
+          "denominator": 17,
+          "status": "confirmed",
+          "limit": 7,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_49"
+        },
+        "spend_usd": 76.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 722.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 5.0,
+          "numerator": 1,
+          "denominator": 20,
+          "status": "confirmed",
+          "limit": 7,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_125",
+        "scope": {
+          "scope_id": "scope_07"
+        },
+        "spend_usd": 78.0,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 384.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "limit": 7,
+          "operator": "<=",
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_125",
+        "scope": {
+          "scope_id": "scope_120"
+        },
+        "spend_usd": 58.0,
+        "qualifying_outcomes": 25,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 992.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 3.85,
+          "numerator": 1,
+          "denominator": 26,
+          "status": "confirmed",
+          "limit": 7,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_125",
+        "scope": {
+          "scope_id": "scope_26"
+        },
+        "spend_usd": 75.0,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 345.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 9.09,
+          "numerator": 1,
+          "denominator": 11,
+          "status": "confirmed",
+          "limit": 7,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_125",
+        "scope": {
+          "scope_id": "scope_49"
+        },
+        "spend_usd": 59.0,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 1075.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 18.18,
+          "numerator": 6,
+          "denominator": 33,
+          "status": "confirmed",
+          "limit": 7,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_126",
+        "scope": {
+          "scope_id": "scope_07"
+        },
+        "spend_usd": 74.0,
+        "qualifying_outcomes": 9,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 304.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 10.0,
+          "numerator": 1,
+          "denominator": 10,
+          "status": "confirmed",
+          "limit": 7,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_126",
+        "scope": {
+          "scope_id": "scope_120"
+        },
+        "spend_usd": 65.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 859.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 4.35,
+          "numerator": 1,
+          "denominator": 23,
+          "status": "confirmed",
+          "limit": 7,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_126",
+        "scope": {
+          "scope_id": "scope_26"
+        },
+        "spend_usd": 71.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 727.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 17.39,
+          "numerator": 4,
+          "denominator": 23,
+          "status": "confirmed",
+          "limit": 7,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_126",
+        "scope": {
+          "scope_id": "scope_49"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "net_value",
+          "unit": "USD",
+          "value": 956.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "unit": "percent",
+          "value": 4.0,
+          "numerator": 1,
+          "denominator": 25,
+          "status": "confirmed",
+          "limit": 7,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_27",
+        "detail": "Campaign request and constraints for Bose Coastal Collection reservations."
+      },
+      {
+        "source_id": "scope_26",
+        "detail": "Eligible US New York scope funded up to effective max spend."
+      },
+      {
+        "source_id": "scope_07",
+        "detail": "Eligible US Massachusetts scope funded up to effective max spend."
+      },
+      {
+        "source_id": "ad_124",
+        "detail": "Ad variant meeting the secondary return rate limit in New York."
+      },
+      {
+        "source_id": "ad_123",
+        "detail": "Ad variant meeting the secondary return rate limit in Massachusetts."
+      }
+    ],
+    "rationale": "Allocations strictly target eligible scopes (New York scope_26 and Massachusetts scope_07) that satisfy the return rate limit of <=7% based on confirmed historical data up to cutoff. Effective maximum spend caps are fully respected while leaving remaining unsupported budget unallocated to fulfill the exact budget constraint of 197.0 USD."
+  }
+}

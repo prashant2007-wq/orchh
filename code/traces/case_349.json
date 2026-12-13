@@ -1,0 +1,198 @@
+{
+  "case_id": "case_349",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-20",
+  "elapsed_ms": 10838,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 10834,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 8793,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 3982,
+            "prompt": 11471,
+            "candidates": 1373,
+            "total": 15186,
+            "cached": 7489,
+            "thoughts": 2342,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 8793,
+              "tokens": {
+                "input": 3982,
+                "prompt": 11471,
+                "candidates": 1373,
+                "total": 15186,
+                "cached": 7489,
+                "thoughts": 2342,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_507"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_507"
+        },
+        "spend_usd": 631.08,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.01,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "intended_audience_share_of_delivered_guides",
+          "unit": "percent",
+          "value": 77.5,
+          "numerator": 93,
+          "denominator": 120,
+          "status": "confirmed",
+          "limit": 80.0,
+          "operator": ">=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_508"
+        },
+        "spend_usd": 631.08,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.05,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.5,
+          "numerator": 24,
+          "denominator": 436,
+          "status": "confirmed",
+          "limit": 80.0,
+          "operator": ">=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_507"
+        },
+        "spend_usd": 631.08,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.01,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "intended_audience_share_of_delivered_guides",
+          "unit": "percent",
+          "value": 80.0,
+          "numerator": 104,
+          "denominator": 130,
+          "status": "confirmed",
+          "limit": 80.0,
+          "operator": ">=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_349",
+        "detail": "Campaign case ID and request parameters."
+      },
+      {
+        "source_id": "scope_507",
+        "detail": "Eligible US scope for ad variants."
+      },
+      {
+        "source_id": "scope_508",
+        "detail": "Ineligible DE scope."
+      },
+      {
+        "source_id": "delivery_1086",
+        "detail": "Delivery ID for ad_24 on scope_507."
+      },
+      {
+        "source_id": "delivery_1087",
+        "detail": "Delivery ID for ad_25 on scope_507."
+      },
+      {
+        "source_id": "delivery_1088",
+        "detail": "Delivery ID for ad_24 on scope_508."
+      },
+      {
+        "source_id": "outcome-report_2256",
+        "detail": "Outcome report for ad_24 on scope_507."
+      },
+      {
+        "source_id": "outcome-report_2258",
+        "detail": "Outcome report for ad_25 on scope_507."
+      },
+      {
+        "source_id": "outcome-report_2261",
+        "detail": "Outcome report for ad_24 on scope_508."
+      },
+      {
+        "source_id": "secondary-report_2501",
+        "detail": "Secondary metric report for ad_24 on scope_507."
+      },
+      {
+        "source_id": "secondary-report_2502",
+        "detail": "Secondary metric report for ad_25 on scope_507."
+      },
+      {
+        "source_id": "secondary-report_1157",
+        "detail": "Secondary metric report for ad_24 on scope_508."
+      }
+    ],
+    "rationale": "Allocated the full USD 140 budget to ad_25 on scope_507 because it is the only eligible US placement meeting the 80% secondary audience audit limit (80.0%). Ad_24 failed the secondary limit with 77.5%, and scope_508 is ineligible. All unallocated budget is zero as the max spend cap of USD 140 for scope_507 was fully utilized."
+  }
+}

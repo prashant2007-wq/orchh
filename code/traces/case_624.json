@@ -1,0 +1,249 @@
+{
+  "case_id": "case_624",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "elapsed_ms": 9326,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 3,
+      "placement_metrics_count": 6,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 9321,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 7279,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 15601,
+            "prompt": 25779,
+            "candidates": 1830,
+            "total": 27609,
+            "cached": 10178,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 7279,
+              "tokens": {
+                "input": 15601,
+                "prompt": 25779,
+                "candidates": 1830,
+                "total": 27609,
+                "cached": 10178,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1074"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1074"
+        },
+        "spend_usd": 1059.12,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.88,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 7.62,
+          "numerator": 72,
+          "denominator": 945,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1075"
+        },
+        "spend_usd": 1059.12,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 14.71,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 8.11,
+          "numerator": 36,
+          "denominator": 444,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1076"
+        },
+        "spend_usd": 2824.44,
+        "qualifying_outcomes": 216,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 13.08,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 5.13,
+          "numerator": 24,
+          "denominator": 468,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1074"
+        },
+        "spend_usd": 1059.12,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 12.61,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 8.24,
+          "numerator": 84,
+          "denominator": 1020,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1075"
+        },
+        "spend_usd": 1059.12,
+        "qualifying_outcomes": 228,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.65,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 6.0,
+          "numerator": 36,
+          "denominator": 600,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1076"
+        },
+        "spend_usd": 2000.64,
+        "qualifying_outcomes": 324,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.17,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 7.43,
+          "numerator": 110,
+          "denominator": 1480,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_624",
+        "detail": "Campaign request and constraints for case_624."
+      },
+      {
+        "source_id": "scope_1074",
+        "detail": "Eligible scope for ad allocations in California (mobile/iOS)."
+      },
+      {
+        "source_id": "delivery_1949",
+        "detail": "Delivery metrics for ad_117 on scope_1074."
+      },
+      {
+        "source_id": "delivery_1950",
+        "detail": "Delivery metrics for ad_118 on scope_1074."
+      },
+      {
+        "source_id": "outcome-report_4097",
+        "detail": "Outcome report for ad_117 on scope_1074."
+      },
+      {
+        "source_id": "secondary-report_2018",
+        "detail": "Secondary return rate report for ad_117 on scope_1074."
+      }
+    ],
+    "rationale": "Budget is entirely allocated to the only eligible scope (scope_1074) and the best performing passing ad variant (ad_117), which achieves the lowest cost per outcome while satisfying the secondary return rate limit. Ineligible scopes receive zero budget per instructions. All constraints and cutoff rules are strictly respected."
+  }
+}

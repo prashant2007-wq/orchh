@@ -1,0 +1,177 @@
+{
+  "case_id": "case_184",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-25",
+  "elapsed_ms": 84108,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 1,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 84059,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 81893,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 32941,
+            "prompt": 32941,
+            "candidates": 15100,
+            "total": 59392,
+            "cached": 0,
+            "thoughts": 11351,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 81893,
+              "tokens": {
+                "input": 32941,
+                "prompt": 32941,
+                "candidates": 15100,
+                "total": 59392,
+                "cached": 0,
+                "thoughts": 11351,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_184",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "spend_usd": 734.34,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.71,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 17.36,
+          "numerator": 105,
+          "denominator": 605,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "spend_usd": 734.34,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.2,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 16.67,
+          "numerator": 80,
+          "denominator": 480,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_197"
+        },
+        "spend_usd": 624.24,
+        "qualifying_outcomes": 186,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.36,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 17.19,
+          "numerator": 121,
+          "denominator": 704,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_169",
+        "element": "opening copy and CTA",
+        "reference": "ab-test_184",
+        "proposed_change": "Retain added opening line and See Details CTA proven in A/B test",
+        "reason": "Single creative edit significantly improved attended test drives.",
+        "source_id": "ab-test_184"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_184",
+        "changed_element": "Added opening line to existing ad copy and changed CTA from Learn More to See Details",
+        "estimated_cost_usd": 1468.68,
+        "available_for_test_usd": 155.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_1314",
+        "detail": "Confirmed outcomes for ad_169 on scope_196"
+      },
+      {
+        "source_id": "secondary-report_722",
+        "detail": "Confirmed secondary metric for ad_169 on scope_196"
+      }
+    ],
+    "rationale": "Allocated the full budget of 155.0 USD to ad_169 on scope_196, which achieved the lowest cost per outcome (4.71 USD) and validates the successful creative edit tested in ab-test_184."
+  }
+}

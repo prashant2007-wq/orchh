@@ -1,0 +1,248 @@
+{
+  "case_id": "case_397",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "elapsed_ms": 57468,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 1,
+      "video_segments_count": 6
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 33943,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 31891,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 38885,
+            "prompt": 73627,
+            "candidates": 8973,
+            "total": 82600,
+            "cached": 34742,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 31891,
+              "tokens": {
+                "input": 38885,
+                "prompt": 73627,
+                "candidates": 8973,
+                "total": 82600,
+                "cached": 34742,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "Missing case from batch response"
+      ]
+    },
+    {
+      "step": "llm_plan_repair",
+      "latency_ms": 7257,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 5242,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 13748,
+            "prompt": 13748,
+            "candidates": 1547,
+            "total": 15295,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 5242,
+              "tokens": {
+                "input": 13748,
+                "prompt": 13748,
+                "candidates": 1547,
+                "total": 15295,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1277"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1277"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 101,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.84,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 6.52,
+          "numerator": 24,
+          "denominator": 368,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_209",
+        "scope": {
+          "scope_id": "scope_1277"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.55,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 7.41,
+          "numerator": 32,
+          "denominator": 432,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "element": "opening second wrapper legibility",
+        "reference": "media/hersheys/creme-bars-15s-1419606686685883.mp4 at 00:00–00:01",
+        "proposed_change": "Ensure the Salted Caramel Creme wrapper is explicitly legible in the opening second per the trafficking handoff.",
+        "reason": "The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper immediately in the opening second to satisfy the ad limit and trafficking handoff.",
+        "source_id": "ad-limit_873"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_397",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad_variant_id"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "qualifying cohort",
+          "offer",
+          "destination"
+        ],
+        "finding": "Ad variant ad_208 achieved a lower cost per outcome ($7.84 vs $10.55) and lower substitution rate (6.52% vs 7.41%) compared to ad_209."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "control_ad_208",
+          "variant_test_ad"
+        ],
+        "varied": [
+          "opening second product framing"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "destination",
+          "CTA"
+        ],
+        "decision_rule": "Test whether a tighter close-up on the Salted Caramel bar during 00:00-00:01 further reduces cost per retained order while keeping substitution rate below 10%.",
+        "estimated_cost_usd": 150.0,
+        "available_for_test_usd": 310.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1277",
+        "detail": "Eligible Northeast mobile iOS scope with max spend 160.0."
+      },
+      {
+        "source_id": "ad_208",
+        "detail": "Winning ad variant with 7.84 cost per outcome and 6.52% substitution rate."
+      },
+      {
+        "source_id": "ad_209",
+        "detail": "Comparative ad variant with 10.55 cost per outcome and 7.41% substitution rate."
+      },
+      {
+        "source_id": "ad-limit_873",
+        "detail": "Requires legible Salted Caramel Creme wrapper in the opening second."
+      },
+      {
+        "source_id": "ab-test_397",
+        "detail": "Completed A/B test comparing ad_208 and ad_209."
+      },
+      {
+        "source_id": "outcome-report_5252",
+        "detail": "Outcome report for ad_208 showing 101 qualifying outcomes."
+      },
+      {
+        "source_id": "secondary-report_2260",
+        "detail": "Secondary report for ad_208 showing 6.52% substitution rate."
+      }
+    ],
+    "rationale": "Ad variant ad_208 is fully eligible and outperforms ad_209 with a lower cost per outcome ($7.84) and acceptable substitution rate (6.52%), meeting all secondary limits. Therefore, the entire $160 budget is allocated to ad_208 in scope_1277. A follow-up A/B test is proposed to optimize the winning creative's opening second framing within the testing allowance."
+  }
+}

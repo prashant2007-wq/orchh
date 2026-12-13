@@ -1,0 +1,168 @@
+{
+  "case_id": "case_371",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "elapsed_ms": 84109,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 84059,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 81893,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 32941,
+            "prompt": 32941,
+            "candidates": 15100,
+            "total": 59392,
+            "cached": 0,
+            "thoughts": 11351,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 81893,
+              "tokens": {
+                "input": 32941,
+                "prompt": 32941,
+                "candidates": 15100,
+                "total": 59392,
+                "cached": 0,
+                "thoughts": 11351,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_371",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1261"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1261"
+        },
+        "spend_usd": 600.88,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.01,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 14.29,
+          "numerator": 25,
+          "denominator": 175,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1261"
+        },
+        "spend_usd": 600.88,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.83,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 14.06,
+          "numerator": 27,
+          "denominator": 192,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1262"
+        },
+        "spend_usd": 707.68,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.54,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "unit": "percent",
+          "value": 15.38,
+          "numerator": 66,
+          "denominator": 429,
+          "status": "confirmed",
+          "limit": 18.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "engagement hook and badge",
+        "reference": "delivery_2211",
+        "proposed_change": "Incorporate peer-inspired professional utility and award/grant callouts into creative test",
+        "reason": "Reference delivery_2211 and Ford Pro peer creative to set robust engagement targets.",
+        "source_id": "delivery_2211"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_4640",
+        "detail": "Confirmed outcomes for ad_75 on scope_1261"
+      },
+      {
+        "source_id": "secondary-report_2239",
+        "detail": "Confirmed secondary metric for ad_75 on scope_1261"
+      }
+    ],
+    "rationale": "Allocated the full budget of 155.0 USD to ad_75 on scope_1261, achieving the lowest cost per outcome (5.01 USD) while respecting the no-show ceiling."
+  }
+}

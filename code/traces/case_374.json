@@ -1,0 +1,241 @@
+{
+  "case_id": "case_374",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "elapsed_ms": 14722,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 14718,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 12630,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 12448,
+            "prompt": 12448,
+            "candidates": 1746,
+            "total": 17221,
+            "cached": 0,
+            "thoughts": 3027,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 12630,
+              "tokens": {
+                "input": 12448,
+                "prompt": 12448,
+                "candidates": 1746,
+                "total": 17221,
+                "cached": 0,
+                "thoughts": 3027,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_305"
+        },
+        "allocation_usd": 88.0
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_306"
+        },
+        "allocation_usd": 82.0
+      }
+    ],
+    "unallocated_budget_usd": 37.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_305"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.0,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 6.38,
+          "numerator": 3,
+          "denominator": 47,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_305"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.7,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 12.73,
+          "numerator": 7,
+          "denominator": 55,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_306"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.14,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "unit": "percent",
+          "value": 6.82,
+          "numerator": 3,
+          "denominator": 44,
+          "status": "confirmed",
+          "limit": 10,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_153",
+        "element": "ad_copy",
+        "reference": "ad_33",
+        "proposed_change": "Lead copy with explicit iPhone model compatibility instruction ('Check your iPhone model before choosing a Stack Leatherette color.')",
+        "reason": "Tests whether leading with compatibility reduces return rates and improves cost per qualifying outcome compared to standard fit-and-finish copy.",
+        "source_id": "campaign_07"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_33",
+          "ad_153"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "media_path",
+          "scope_id",
+          "channel",
+          "device"
+        ],
+        "decision_rule": "Switch rollout preference to compatibility-led copy if cost per outcome is lower and return rate remains at or below the 10% limit.",
+        "estimated_cost_usd": 56.0,
+        "available_for_test_usd": 37.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_374",
+        "detail": "Campaign case identification and constraints."
+      },
+      {
+        "source_id": "scope_305",
+        "detail": "Mumbai scope configuration and eligibility."
+      },
+      {
+        "source_id": "scope_306",
+        "detail": "Delhi NCR scope configuration and eligibility."
+      },
+      {
+        "source_id": "delivery_777",
+        "detail": "Delivery metrics for ad_33 in Mumbai."
+      },
+      {
+        "source_id": "delivery_778",
+        "detail": "Delivery metrics for ad_34 in Delhi NCR."
+      },
+      {
+        "source_id": "delivery_779",
+        "detail": "Delivery metrics for ad_34 in Mumbai."
+      },
+      {
+        "source_id": "ad-limit_37",
+        "detail": "Signed placement clearance cap of USD 88 for ad_33 in scope_305."
+      },
+      {
+        "source_id": "outcome-report_1553",
+        "detail": "Outcome report for ad_33 in Mumbai."
+      },
+      {
+        "source_id": "outcome-report_1555",
+        "detail": "Outcome report for ad_34 in Delhi NCR."
+      },
+      {
+        "source_id": "outcome-report_1557",
+        "detail": "Outcome report for ad_34 in Mumbai."
+      },
+      {
+        "source_id": "secondary-report_846",
+        "detail": "Return rate secondary metric report for ad_33 in Mumbai."
+      },
+      {
+        "source_id": "secondary-report_847",
+        "detail": "Return rate secondary metric report for ad_34 in Delhi NCR."
+      },
+      {
+        "source_id": "secondary-report_848",
+        "detail": "Return rate secondary metric report for ad_34 in Mumbai."
+      }
+    ],
+    "rationale": "Rollout allocations fully fund the eligible passing placements for ad_33 in Mumbai (capped at $88) and ad_34 in Delhi NCR (capped at $82), satisfying secondary return rate limits. Ad_34 in Mumbai failed the return rate secondary limit (12.73% > 10%) and received no allocation. The remaining $37 balance in Mumbai is insufficient to fund the proposed compatibility A/B test requiring $56 ($20/arm across 2 arms plus $16 setup fee), leaving it unallocated."
+  }
+}

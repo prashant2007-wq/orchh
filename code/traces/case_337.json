@@ -1,0 +1,274 @@
+{
+  "case_id": "case_337",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "elapsed_ms": 110267,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 1,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 43732,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 4,
+            "totalErrors": 1,
+            "totalLatencyMs": 6863,
+            "errorsByType": {
+              "Error": 1
+            }
+          },
+          "tokens": {
+            "input": 12137,
+            "prompt": 23459,
+            "candidates": 106,
+            "total": 24085,
+            "cached": 11322,
+            "thoughts": 520,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 4,
+              "totalErrors": 1,
+              "totalLatencyMs": 6863,
+              "tokens": {
+                "input": 12137,
+                "prompt": 23459,
+                "candidates": 106,
+                "total": 24085,
+                "cached": 11322,
+                "thoughts": 520,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "Missing case from batch response"
+      ]
+    },
+    {
+      "step": "llm_plan_repair",
+      "latency_ms": 13685,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 11604,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 4609,
+            "prompt": 12100,
+            "candidates": 1686,
+            "total": 16469,
+            "cached": 7491,
+            "thoughts": 2683,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 11604,
+              "tokens": {
+                "input": 4609,
+                "prompt": 12100,
+                "candidates": 1686,
+                "total": 16469,
+                "cached": 7491,
+                "thoughts": 2683,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_149",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_149",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "spend_usd": 525.42,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.37,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 7.26,
+          "numerator": 45,
+          "denominator": 620,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "spend_usd": 525.42,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 7.3,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 7.45,
+          "numerator": 35,
+          "denominator": 470,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_145"
+        },
+        "spend_usd": 446.58,
+        "qualifying_outcomes": 186,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.4,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 7.29,
+          "numerator": 42,
+          "denominator": 576,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_149",
+        "element": "ad copy opening line",
+        "reference": "ad_24",
+        "proposed_change": "Include the opening hook line: 'Find out who owns each API before your next platform review.'",
+        "reason": "A/B test ab-test_337 proved that adding this opening headline line significantly improves cost per outcome (from $7.30 down to $3.37) and increases qualifying downloads.",
+        "source_id": "ab-test_337"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_337",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Adding an opening hook line ('Find out who owns each API before your next platform review.') to the control copy reduced cost per outcome from $7.30 (arm_01 / ad_24) to $3.37 (arm_02 / ad_149) while maintaining a safe delivery failure rate of 7.26%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_337",
+        "detail": "Case definition and request parameters for campaign_05."
+      },
+      {
+        "source_id": "scope_144",
+        "detail": "Eligible US scope for platform engineering leads."
+      },
+      {
+        "source_id": "scope_145",
+        "detail": "Ineligible Canadian scope."
+      },
+      {
+        "source_id": "delivery_550",
+        "detail": "Delivery record for ad_149 in scope_144."
+      },
+      {
+        "source_id": "delivery_549",
+        "detail": "Delivery record for ad_24 in scope_144."
+      },
+      {
+        "source_id": "outcome-report_1156",
+        "detail": "Outcome report for ad_149."
+      },
+      {
+        "source_id": "outcome-report_1154",
+        "detail": "Outcome report for ad_24."
+      },
+      {
+        "source_id": "secondary-report_640",
+        "detail": "Secondary metric report for ad_149."
+      },
+      {
+        "source_id": "secondary-report_639",
+        "detail": "Secondary metric report for ad_24."
+      },
+      {
+        "source_id": "ab-test_337",
+        "detail": "Completed A/B test verifying the impact of the creative opening line edit."
+      },
+      {
+        "source_id": "ad_149",
+        "detail": "Winning ad variant with opening hook."
+      },
+      {
+        "source_id": "ad_24",
+        "detail": "Control ad variant."
+      }
+    ],
+    "rationale": "Allocating the full $140 budget to ad_149 in scope_144 maximizes confirmed guide downloads at the lowest confirmed cost per outcome ($3.37) while keeping the failed guide delivery rate well below the 8% limit at 7.26%. Canada (scope_145) is excluded due to zero eligibility. The single creative edit adding an opening hook line is proven by A/B test ab-test_337 to double outcomes and should be repeated across US developer audiences."
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "case_id": "case_421",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-18",
+  "elapsed_ms": 159744,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 1,
+      "placement_metrics_count": 2,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 43732,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 4,
+            "totalErrors": 1,
+            "totalLatencyMs": 6863,
+            "errorsByType": {
+              "Error": 1
+            }
+          },
+          "tokens": {
+            "input": 12137,
+            "prompt": 23459,
+            "candidates": 106,
+            "total": 24085,
+            "cached": 11322,
+            "thoughts": 520,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 4,
+              "totalErrors": 1,
+              "totalLatencyMs": 6863,
+              "tokens": {
+                "input": 12137,
+                "prompt": 23459,
+                "candidates": 106,
+                "total": 24085,
+                "cached": 11322,
+                "thoughts": 520,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "Missing case from batch response"
+      ]
+    },
+    {
+      "step": "llm_plan_repair",
+      "latency_ms": 24097,
+      "models": {
+        "gemini-2.5-flash": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 1,
+            "totalLatencyMs": 2468,
+            "errorsByType": {
+              "ApiError": 1
+            }
+          },
+          "tokens": {
+            "input": 0,
+            "prompt": 0,
+            "candidates": 0,
+            "total": 0,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 1,
+              "totalLatencyMs": 2468,
+              "tokens": {
+                "input": 0,
+                "prompt": 0,
+                "candidates": 0,
+                "total": 0,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        },
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 15270,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 3061,
+            "prompt": 11203,
+            "candidates": 1091,
+            "total": 17180,
+            "cached": 8142,
+            "thoughts": 4886,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 15270,
+              "tokens": {
+                "input": 3061,
+                "prompt": 11203,
+                "candidates": 1091,
+                "total": 17180,
+                "cached": 8142,
+                "thoughts": 4886,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_421",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_546"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_546"
+        },
+        "spend_usd": 107.67,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.38,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.83,
+          "numerator": 7,
+          "denominator": 120,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_546"
+        },
+        "spend_usd": 107.67,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.79,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "unit": "percent",
+          "value": 5.83,
+          "numerator": 6,
+          "denominator": 103,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_421",
+        "detail": "Case ID for campaign_05 evaluation."
+      },
+      {
+        "source_id": "scope_546",
+        "detail": "Target scope for US platform leads on Instagram."
+      },
+      {
+        "source_id": "delivery_1144",
+        "detail": "Delivery metrics for ad_24 showing 20 qualifying outcomes at $5.38 cost per outcome."
+      },
+      {
+        "source_id": "delivery_1145",
+        "detail": "Delivery metrics for ad_25 showing 11 qualifying outcomes at $9.79 cost per outcome."
+      },
+      {
+        "source_id": "outcome-report_2388",
+        "detail": "Outcome report confirming 20 downloads for ad_24."
+      },
+      {
+        "source_id": "outcome-report_2386",
+        "detail": "Outcome report confirming 11 downloads for ad_25."
+      },
+      {
+        "source_id": "secondary-report_1213",
+        "detail": "Secondary metric report confirming 5.83% failed delivery rate for ad_24 (meets <8% limit)."
+      },
+      {
+        "source_id": "secondary-report_1214",
+        "detail": "Secondary metric report confirming 5.83% failed delivery rate for ad_25 (meets <8% limit)."
+      },
+      {
+        "source_id": "ad-limit_110",
+        "detail": "Ad limit for ad_25 capping spend at $70.0."
+      }
+    ],
+    "rationale": "Commit the entire remaining $140 budget to ad_24 on scope_546 because it delivers a superior confirmed cost per outcome ($5.38) compared to ad_25 ($9.79) while comfortably meeting the failed guide delivery rate limit of 5.83% <= 8%. Ad_24 also exceeds the minimum 9 confirmed outcomes threshold (20 outcomes), making it a proven and highly efficient allocation choice. All $140 is fully allocated with zero unallocated budget."
+  }
+}

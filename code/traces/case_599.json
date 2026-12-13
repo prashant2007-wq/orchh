@@ -1,0 +1,199 @@
+{
+  "case_id": "case_599",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "elapsed_ms": 6813,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 6809,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 4769,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 10673,
+            "prompt": 10673,
+            "candidates": 1402,
+            "total": 12075,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 4769,
+              "tokens": {
+                "input": 10673,
+                "prompt": 10673,
+                "candidates": 1402,
+                "total": 12075,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1358"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1358"
+        },
+        "spend_usd": 581.98,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.54,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "unit": "percent",
+          "value": 9.68,
+          "numerator": 42,
+          "denominator": 434,
+          "status": "confirmed",
+          "limit": 12,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_59",
+        "scope": {
+          "scope_id": "scope_1359"
+        },
+        "spend_usd": 614.25,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.18,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "unit": "percent",
+          "value": 10.19,
+          "numerator": 77,
+          "denominator": 756,
+          "status": "confirmed",
+          "limit": 12,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1358"
+        },
+        "spend_usd": 581.98,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.54,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "unit": "percent",
+          "value": 8.2,
+          "numerator": 35,
+          "denominator": 427,
+          "status": "confirmed",
+          "limit": 12,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "element": "ad_copy",
+        "reference": "Schedule a test post\nOpen on the scheduled post preview\nScheduling checklist",
+        "proposed_change": "Remove 'Scheduling checklist' to comply with placement review requirements (calendar-first text proof with no checklist), and ensure the copy points to the preview and both publishing statuses.",
+        "reason": "Placement approval requires the shipped creative to use calendar-first text proof with no checklist.",
+        "source_id": null
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_599",
+        "detail": "Case ID for campaign_13 evaluation."
+      },
+      {
+        "source_id": "scope_1358",
+        "detail": "Eligible scope in US Eastern meeting budget and limit criteria."
+      },
+      {
+        "source_id": "scope_1359",
+        "detail": "Ineligible scope in US Pacific (eligible: 0)."
+      },
+      {
+        "source_id": "delivery_2342",
+        "detail": "Delivery data for ad_58 on scope_1358."
+      },
+      {
+        "source_id": "delivery_2343",
+        "detail": "Delivery data for ad_61 on scope_1358."
+      },
+      {
+        "source_id": "delivery_2344",
+        "detail": "Delivery data for ad_59 on scope_1359."
+      },
+      {
+        "source_id": "outcome-report_4918",
+        "detail": "Outcome report for ad_58."
+      },
+      {
+        "source_id": "outcome-report_4920",
+        "detail": "Outcome report for ad_61."
+      },
+      {
+        "source_id": "secondary-report_2356",
+        "detail": "Secondary metric report for ad_58."
+      },
+      {
+        "source_id": "secondary-report_2357",
+        "detail": "Secondary metric report for ad_61."
+      }
+    ],
+    "rationale": "Budget is allocated entirely to ad_61 on the eligible scope_1358, matching the exact total budget of 135 USD as it shares the same cost per outcome as ad_58 but achieves a lower secondary failure rate (8.2% vs 9.68%). Scope_1359 is ineligible and excluded. Creative recommendations reflect the placement review instruction requiring calendar-first text proof with no checklist."
+  }
+}

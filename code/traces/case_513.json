@@ -1,0 +1,184 @@
+{
+  "case_id": "case_513",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "elapsed_ms": 10183,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 10178,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 1,
+            "totalLatencyMs": 7109,
+            "errorsByType": {
+              "Error": 1
+            }
+          },
+          "tokens": {
+            "input": 12698,
+            "prompt": 12698,
+            "candidates": 1246,
+            "total": 13944,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 1,
+              "totalLatencyMs": 7109,
+              "tokens": {
+                "input": 12698,
+                "prompt": 12698,
+                "candidates": 1246,
+                "total": 13944,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1323"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1323"
+        },
+        "spend_usd": 736.08,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.33,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 8.91,
+          "numerator": 31,
+          "denominator": 348,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1323"
+        },
+        "spend_usd": 736.08,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.33,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 5.88,
+          "numerator": 18,
+          "denominator": 306,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_106",
+        "scope": {
+          "scope_id": "scope_1324"
+        },
+        "spend_usd": 874.14,
+        "qualifying_outcomes": 174,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.02,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "unit": "percent",
+          "value": 5.47,
+          "numerator": 42,
+          "denominator": 768,
+          "status": "confirmed",
+          "limit": 8,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_513",
+        "detail": "Case configuration and prompt requirements"
+      },
+      {
+        "source_id": "scope_1323",
+        "detail": "Eligible scope in Los Angeles with 135 max spend"
+      },
+      {
+        "source_id": "scope_1324",
+        "detail": "Ineligible scope in Orange County (eligible: 0)"
+      },
+      {
+        "source_id": "ad-limit_659",
+        "detail": "Ad limit and matching sign-off for ad_102 on scope_1323 specifying the correct product art"
+      },
+      {
+        "source_id": "ad-limit_656",
+        "detail": "Ad limit for ad_101 on scope_1323"
+      },
+      {
+        "source_id": "secondary-report_2314",
+        "detail": "Secondary metric report for ad_102 showing 5.88% cancellation rate, meeting the 8% limit"
+      },
+      {
+        "source_id": "secondary-report_2499",
+        "detail": "Secondary metric report for ad_101 showing 8.91% cancellation rate, failing the 8% limit"
+      },
+      {
+        "source_id": "outcome-report_4821",
+        "detail": "Outcome report for ad_102"
+      }
+    ],
+    "rationale": "The entire $135 budget is allocated exclusively to ad_102 within scope_1323 (Los Angeles), as it is fully eligible, matches the required inventory artwork guidelines, and successfully meets the secondary cancellation limit of 5.88% (under the 8% threshold). Ad_101 fails the cancellation rate limit (8.91%), and scope_1324 in Orange County is ineligible. No unallocated budget remains."
+  }
+}

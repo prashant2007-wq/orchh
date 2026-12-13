@@ -1,0 +1,224 @@
+{
+  "case_id": "case_550",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "elapsed_ms": 35445,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 1,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 35428,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 32803,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 16913,
+            "prompt": 16913,
+            "candidates": 5023,
+            "total": 29755,
+            "cached": 0,
+            "thoughts": 7819,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 32803,
+              "tokens": {
+                "input": 16913,
+                "prompt": 16913,
+                "candidates": 5023,
+                "total": 29755,
+                "cached": 0,
+                "thoughts": 7819,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_550",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_145",
+        "scope": {
+          "scope_id": "scope_131"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_131"
+        },
+        "spend_usd": 864.64,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 91,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 5.49,
+          "numerator": 35,
+          "denominator": 637,
+          "status": "confirmed",
+          "limit": 6.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_132"
+        },
+        "spend_usd": 735.0,
+        "qualifying_outcomes": 189,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 189,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 4.84,
+          "numerator": 39,
+          "denominator": 806,
+          "status": "confirmed",
+          "limit": 6.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_145",
+        "scope": {
+          "scope_id": "scope_131"
+        },
+        "spend_usd": 864.64,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "unit": "count",
+          "value": 154,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "unit": "percent",
+          "value": 5.36,
+          "numerator": 42,
+          "denominator": 784,
+          "status": "confirmed",
+          "limit": 6.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_145",
+        "element": "ad_copy",
+        "reference": "Apple Watch Series 12. Buy now & save 5% with Target Circle Card...",
+        "proposed_change": "Apply the successful opening line creative edit across the Twin Cities flight.",
+        "reason": "A/B test confirms arm B (ad_145) significantly outperforms control (ad_09) in net fulfilled units while maintaining fulfillment limits.",
+        "source_id": "ab-test_550"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_550",
+        "changed_element": "This is the Target control in Twin Cities. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See…” The button reads “Shop Now”.",
+        "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Target control ran on Facebook feed in Twin Cities on 2026-12-07.",
+        "assignment_method": "Arm A drew its control group at random from “Holiday shoppers browsing Apple gifts at Target”. Target ran this ad in Twin Cities on 2026-12-07.",
+        "reported_on": "2026-12-16",
+        "arms": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_529"
+            ],
+            "ad_ids": [
+              "ad_09"
+            ],
+            "scope_ids": [
+              "scope_131"
+            ],
+            "spend_usd": 864.64,
+            "qualifying_outcomes": 91,
+            "primary": {
+              "name": "max_confirmed_outcomes",
+              "unit": "count",
+              "value": 91,
+              "status": "confirmed"
+            },
+            "secondary_value_pct": 5.49,
+            "secondary_counts": "35/637",
+            "meets_limit": true
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_530"
+            ],
+            "ad_ids": [
+              "ad_145"
+            ],
+            "scope_ids": [
+              "scope_131"
+            ],
+            "spend_usd": 864.64,
+            "qualifying_outcomes": 154,
+            "primary": {
+              "name": "max_confirmed_outcomes",
+              "unit": "count",
+              "value": 154,
+              "status": "confirmed"
+            },
+            "secondary_value_pct": 5.36,
+            "secondary_counts": "42/784",
+            "meets_limit": true
+          }
+        ]
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_1116",
+        "detail": "Arm B (ad_145) confirmed 154 outcomes on scope_131."
+      },
+      {
+        "source_id": "secondary-report_619",
+        "detail": "Secondary fulfillment rate 5.36% meets the 6.0% ceiling."
+      }
+    ],
+    "rationale": "The A/B test results clearly validate the proposed creative edit (ad_145), yielding 154 confirmed outcomes compared to 91 for control while respecting fulfillment rate thresholds. Scope 132 is ineligible and excluded."
+  }
+}

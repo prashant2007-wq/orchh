@@ -1,0 +1,174 @@
+{
+  "case_id": "case_562",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "elapsed_ms": 6403,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 6399,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 4276,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 11256,
+            "prompt": 11256,
+            "candidates": 1182,
+            "total": 12438,
+            "cached": 0,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 4276,
+              "tokens": {
+                "input": 11256,
+                "prompt": 11256,
+                "candidates": 1182,
+                "total": 12438,
+                "cached": 0,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_623"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_623"
+        },
+        "spend_usd": 324.76,
+        "qualifying_outcomes": 76,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.27,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 20.0,
+          "numerator": 78,
+          "denominator": 390,
+          "status": "confirmed",
+          "limit": 20,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_624"
+        },
+        "spend_usd": 405.96,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 4.06,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 19.0,
+          "numerator": 19,
+          "denominator": 100,
+          "status": "confirmed",
+          "limit": 20,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_623"
+        },
+        "spend_usd": 324.76,
+        "qualifying_outcomes": 56,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.8,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 18.0,
+          "numerator": 18,
+          "denominator": 100,
+          "status": "confirmed",
+          "limit": 20,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_623",
+        "detail": "Eligible scope in Northeast with max spend USD 130.0"
+      },
+      {
+        "source_id": "scope_624",
+        "detail": "Ineligible scope on West Coast with eligible: 0"
+      },
+      {
+        "source_id": "ad_54",
+        "detail": "Ad variant passing criteria in scope_623 with lower cost_per_outcome (4.27 USD) and meeting secondary limit (20.0%)"
+      },
+      {
+        "source_id": "ad_55",
+        "detail": "Ad variant passing criteria in scope_623 with higher cost_per_outcome (5.80 USD)"
+      },
+      {
+        "source_id": "outcome-report_2654",
+        "detail": "Outcome report for ad_54 in scope_623 confirming 76 qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_1333",
+        "detail": "Secondary report for ad_54 in scope_623 confirming 20.0% no-show rate"
+      }
+    ],
+    "rationale": "Ad variant ad_54 in eligible scope_623 achieves the lowest confirmed cost per qualifying outcome (USD 4.27) while strictly meeting the secondary no-show rate limit of 20%. Therefore, the full remaining budget of USD 130 is allocated entirely to ad_54 in scope_623 up to its effective maximum spend limit. Scope_624 and ad_55 are excluded due to eligibility constraints and higher costs per outcome."
+  }
+}

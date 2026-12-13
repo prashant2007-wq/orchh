@@ -1,0 +1,149 @@
+{
+  "case_id": "case_192",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-16",
+  "elapsed_ms": 50765,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 1,
+      "video_segments_count": 6
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 49891,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 47840,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 40841,
+            "prompt": 77631,
+            "candidates": 13193,
+            "total": 90824,
+            "cached": 36790,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 47840,
+              "tokens": {
+                "input": 40841,
+                "prompt": 77631,
+                "candidates": 13193,
+                "total": 90824,
+                "cached": 36790,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_192",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.94,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 6.35,
+          "numerator": 20,
+          "denominator": 315,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_200",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 51,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 13.45,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 6.67,
+          "numerator": 20,
+          "denominator": 300,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "element": "side-on view",
+        "reference": "delivery_2073",
+        "proposed_change": "Maintain clear side-profile visibility of the blue open-ear clip during motion.",
+        "reason": "Demonstrates superior outcome efficiency ($9.94 cost per outcome).",
+        "source_id": "outcome-report_5237"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_192",
+        "changed_element": "Side-on view clarity for blue clip",
+        "held_fixed": "Audience, placement, delivery dates, qualifying cohort, offer, destination",
+        "estimated_cost_usd": 1371.42,
+        "available_for_test_usd": 150.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_5237",
+        "detail": "Ad 201 generated 69 outcomes at $9.94 each."
+      }
+    ],
+    "rationale": "Allocate the full $150 budget to ad_201 on scope_1161. Ad_201 outperforms ad_200 in cost per outcome ($9.94 vs $13.45) while meeting all secondary return rate requirements."
+  }
+}

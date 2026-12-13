@@ -1,0 +1,168 @@
+{
+  "case_id": "case_119",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "elapsed_ms": 90425,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 0,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 90392,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 88363,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 25762,
+            "prompt": 33053,
+            "candidates": 16128,
+            "total": 64817,
+            "cached": 7291,
+            "thoughts": 15636,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 88363,
+              "tokens": {
+                "input": 25762,
+                "prompt": 33053,
+                "candidates": 16128,
+                "total": 64817,
+                "cached": 7291,
+                "thoughts": 15636,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_119",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_377"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_377"
+        },
+        "spend_usd": 268.44,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": null,
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 17.65,
+          "numerator": 27,
+          "denominator": 153,
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_378"
+        },
+        "spend_usd": 134.22,
+        "qualifying_outcomes": 6,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 22.37,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 16.98,
+          "numerator": 18,
+          "denominator": 106,
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_377"
+        },
+        "spend_usd": 318.78,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 10.63,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "unit": "percent",
+          "value": 18.06,
+          "numerator": 39,
+          "denominator": 216,
+          "status": "confirmed",
+          "limit": 20.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "element": "creative",
+        "reference": null,
+        "proposed_change": "Conduct follow-up creative test for ad_54",
+        "reason": "Current cohort has a settled count of zero outcomes, justifying a creative test.",
+        "source_id": null
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_887",
+        "detail": "Delivery for ad_54 showing zero outcomes."
+      },
+      {
+        "source_id": "delivery_888",
+        "detail": "Delivery for ad_55 with confirmed CPO of $10.63 and capped spend at $65."
+      }
+    ],
+    "rationale": "Allocate $65 (the maximum allowed by ad-limit_82) to ad_55 on scope_377, which delivered qualifying demos at $10.63 CPO. Leave the remaining $65 unallocated because ad_54 had zero qualifying outcomes (status unavailable) and cannot be funded for performance. Recommend setting up a follow-up creative test for ad_54 given its zero-outcome launch."
+  }
+}

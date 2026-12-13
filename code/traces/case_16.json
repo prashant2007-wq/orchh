@@ -1,0 +1,104 @@
+{
+  "case_id": "case_16",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "elapsed_ms": 34215,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 4,
+      "placement_metrics_count": 16,
+      "ab_tests_count": 0,
+      "video_segments_count": 32
+    },
+    {
+      "step": "llm_plan_attempt_1",
+      "latency_ms": 17158,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 15070,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 22905,
+            "prompt": 39224,
+            "candidates": 3998,
+            "total": 43222,
+            "cached": 16319,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 15070,
+              "tokens": {
+                "input": 22905,
+                "prompt": 39224,
+                "candidates": 3998,
+                "total": 43222,
+                "cached": 16319,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "allocations_json[2] (ad_69, scope_121) secondary meets_limit is None, must be true",
+        "Aggregate allocations in scope_121 ($170.0) exceed scope max_spend_usd ($89.0)"
+      ]
+    },
+    {
+      "step": "llm_plan_attempt_2",
+      "latency_ms": 17049,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 15078,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 23088,
+            "prompt": 39407,
+            "candidates": 4172,
+            "total": 43579,
+            "cached": 16319,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 15078,
+              "tokens": {
+                "input": 23088,
+                "prompt": 39407,
+                "candidates": 4172,
+                "total": 43579,
+                "cached": 16319,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "JSON parse error: Expecting value: line 426 column 18 (char 9845)"
+      ]
+    }
+  ],
+  "final_violations": [
+    "JSON parse error: Expecting value: line 426 column 18 (char 9845)"
+  ],
+  "plan": {}
+}

@@ -1,0 +1,216 @@
+{
+  "case_id": "case_355",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "elapsed_ms": 87466,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 1,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 87425,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 85226,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 37104,
+            "prompt": 37104,
+            "candidates": 18259,
+            "total": 63301,
+            "cached": 0,
+            "thoughts": 7938,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 85226,
+              "tokens": {
+                "input": 37104,
+                "prompt": 37104,
+                "candidates": 18259,
+                "total": 63301,
+                "cached": 0,
+                "thoughts": 7938,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_355",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_187",
+        "scope": {
+          "scope_id": "scope_248"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_248"
+        },
+        "spend_usd": 425.85,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 6.55,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "percent",
+          "value": 10.87,
+          "numerator": 30,
+          "denominator": 276,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_249"
+        },
+        "spend_usd": 243.96,
+        "qualifying_outcomes": 87,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.8,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "percent",
+          "value": 11.3,
+          "numerator": 26,
+          "denominator": 230,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_187",
+        "scope": {
+          "scope_id": "scope_248"
+        },
+        "spend_usd": 425.85,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.55,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "unit": "percent",
+          "value": 10.48,
+          "numerator": 55,
+          "denominator": 525,
+          "status": "confirmed",
+          "limit": 12.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_355",
+        "changed_element": "The incumbent retains the original first sentence.",
+        "held_fixed": "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.",
+        "assignment_method": "Main control delivery. Independent post-flight roster reconciliation.",
+        "reported_on": "2026-11-14",
+        "arms": [
+          {
+            "arm_id": "arm_01",
+            "delivery_ids": [
+              "delivery_707"
+            ],
+            "ad_ids": [
+              "ad_139"
+            ],
+            "scope_ids": [
+              "scope_248"
+            ],
+            "spend_usd": 425.85,
+            "qualifying_outcomes": 65,
+            "primary": {
+              "name": "cost_per_outcome",
+              "unit": "USD",
+              "value": 6.55,
+              "status": "confirmed"
+            },
+            "secondary_value_pct": 10.87,
+            "secondary_counts": "30/276",
+            "meets_limit": true
+          },
+          {
+            "arm_id": "arm_02",
+            "delivery_ids": [
+              "delivery_708",
+              "delivery_709"
+            ],
+            "ad_ids": [
+              "ad_187"
+            ],
+            "scope_ids": [
+              "scope_248"
+            ],
+            "spend_usd": 425.85,
+            "qualifying_outcomes": 120,
+            "primary": {
+              "name": "cost_per_outcome",
+              "unit": "USD",
+              "value": 3.55,
+              "status": "confirmed"
+            },
+            "secondary_value_pct": 10.48,
+            "secondary_counts": "55/525",
+            "meets_limit": true
+          }
+        ]
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_1472",
+        "detail": "ad_187 scope_248 cost per outcome $3.55"
+      },
+      {
+        "source_id": "secondary-report_806",
+        "detail": "ad_187 scope_248 verification failure rate 10.48% meets limit"
+      }
+    ],
+    "rationale": "Allocating the full $130 budget to ad_187 on scope_248 as it achieves a lower cost per outcome ($3.55 vs $6.55 for ad_139) while meeting the verification failure rate limit. The opening-line experiment confirms ad_187's variant improves verified completion."
+  }
+}

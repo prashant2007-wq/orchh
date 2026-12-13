@@ -1,0 +1,149 @@
+{
+  "case_id": "case_71",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-16",
+  "elapsed_ms": 50764,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 1,
+      "video_segments_count": 6
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 49891,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 47840,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 40841,
+            "prompt": 77631,
+            "candidates": 13193,
+            "total": 90824,
+            "cached": 36790,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 47840,
+              "tokens": {
+                "input": 40841,
+                "prompt": 77631,
+                "candidates": 13193,
+                "total": 90824,
+                "cached": 36790,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "case_id": "case_71",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 9.94,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 6.35,
+          "numerator": 20,
+          "denominator": 315,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_200",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 51,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 13.45,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "unit": "percent",
+          "value": 6.67,
+          "numerator": 20,
+          "denominator": 300,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "element": "video timestamp 00:32-00:35",
+        "reference": "delivery_1979",
+        "proposed_change": "Test an alternative framing emphasizing close-up audio/video sync during movement.",
+        "reason": "Ad_201 achieved a lower cost per outcome ($9.94 vs $13.45) with strong retention.",
+        "source_id": "outcome-report_5235"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "comparison_id": "ab-test_71",
+        "changed_element": "Forward-facing outdoor running footage vs fit-only side profile",
+        "held_fixed": "Audience, placement, delivery dates, qualifying cohort, offer, destination",
+        "estimated_cost_usd": 1371.42,
+        "available_for_test_usd": 150.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_5235",
+        "detail": "Ad 201 achieved cost per outcome of $9.94 with 69 qualifying outcomes."
+      }
+    ],
+    "rationale": "Allocate the full $150 budget to ad_201 on scope_1094 as it delivers the lowest cost per qualifying outcome ($9.94) while meeting all return rate limits. Ad_200 is less efficient at $13.45 per outcome. All rules regarding eligibility and limits are strictly respected."
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "case_id": "case_437",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "elapsed_ms": 84102,
+  "steps": [
+    {
+      "step": "retrieve_evidence",
+      "scopes_count": 2,
+      "placement_metrics_count": 3,
+      "ab_tests_count": 1,
+      "video_segments_count": 0
+    },
+    {
+      "step": "llm_batch_plan",
+      "latency_ms": 33943,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 31891,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 38885,
+            "prompt": 73627,
+            "candidates": 8973,
+            "total": 82600,
+            "cached": 34742,
+            "thoughts": 0,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 2,
+              "totalErrors": 0,
+              "totalLatencyMs": 31891,
+              "tokens": {
+                "input": 38885,
+                "prompt": 73627,
+                "candidates": 8973,
+                "total": 82600,
+                "cached": 34742,
+                "thoughts": 0,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": [
+        "Missing case from batch response"
+      ]
+    },
+    {
+      "step": "llm_plan_repair",
+      "latency_ms": 18661,
+      "models": {
+        "gemini-3.5-flash-lite": {
+          "api": {
+            "totalRequests": 1,
+            "totalErrors": 0,
+            "totalLatencyMs": 16633,
+            "errorsByType": {}
+          },
+          "tokens": {
+            "input": 11805,
+            "prompt": 11805,
+            "candidates": 1757,
+            "total": 18353,
+            "cached": 0,
+            "thoughts": 4791,
+            "tool": 0
+          },
+          "roles": {
+            "main": {
+              "totalRequests": 1,
+              "totalErrors": 0,
+              "totalLatencyMs": 16633,
+              "tokens": {
+                "input": 11805,
+                "prompt": 11805,
+                "candidates": 1757,
+                "total": 18353,
+                "cached": 0,
+                "thoughts": 4791,
+                "tool": 0
+              }
+            }
+          }
+        }
+      },
+      "violations": []
+    }
+  ],
+  "final_violations": [],
+  "plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "spend_usd": 652.88,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 5.83,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 8.79,
+          "numerator": 64,
+          "denominator": 728,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_238"
+        },
+        "spend_usd": 554.96,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 2.48,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": 9.41,
+          "numerator": 64,
+          "denominator": 680,
+          "status": "confirmed",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "spend_usd": 652.88,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "cost_per_outcome",
+          "unit": "USD",
+          "value": 3.55,
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "unit": "percent",
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "status": "pending",
+          "limit": 10.0,
+          "operator": "<=",
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_437",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Ad copy opening line"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_127) met all secondary limits with a confirmed 8.79% substitution rate, while Arm B (ad_183) shows a pending secondary report settling on 2026-05-13. Because the secondary report is pending as of the 2026-05-08 cutoff, the creative edit cannot be confirmed as passing before the next flight."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_437",
+        "detail": "Campaign case ID and parameters."
+      },
+      {
+        "source_id": "campaign_27",
+        "detail": "Campaign brief specifying Hershey's Creme Bars objectives and budget."
+      },
+      {
+        "source_id": "scope_237",
+        "detail": "Eligible scope in US Northeast."
+      },
+      {
+        "source_id": "scope_238",
+        "detail": "Ineligible scope in US Midwest."
+      },
+      {
+        "source_id": "ad_127",
+        "detail": "Control ad variant in Northeast (Arm A)."
+      },
+      {
+        "source_id": "ad_183",
+        "detail": "Test ad variant in Northeast with copy edit (Arm B)."
+      },
+      {
+        "source_id": "ad_128",
+        "detail": "Ad variant in Midwest scope."
+      },
+      {
+        "source_id": "delivery_690",
+        "detail": "Delivery ID for ad_127 in scope_237."
+      },
+      {
+        "source_id": "delivery_691",
+        "detail": "Delivery ID for ad_183 in scope_237."
+      },
+      {
+        "source_id": "delivery_692",
+        "detail": "Delivery ID for ad_128 in scope_238."
+      },
+      {
+        "source_id": "outcome-report_1436",
+        "detail": "Outcome report for ad_127."
+      },
+      {
+        "source_id": "outcome-report_1438",
+        "detail": "Outcome report for ad_183."
+      },
+      {
+        "source_id": "outcome-report_1440",
+        "detail": "Outcome report for ad_128."
+      },
+      {
+        "source_id": "secondary-report_787",
+        "detail": "Secondary substitution rate report for ad_127 (confirmed pass)."
+      },
+      {
+        "source_id": "secondary-report_788",
+        "detail": "Secondary substitution rate report for ad_183 (pending)."
+      },
+      {
+        "source_id": "secondary-report_790",
+        "detail": "Secondary substitution rate report for ad_128."
+      },
+      {
+        "source_id": "ab-test_437",
+        "detail": "A/B test comparison report between ad_127 and ad_183."
+      }
+    ],
+    "rationale": "Budget is allocated entirely to ad_127 in eligible scope_237 because its secondary substitution rate is confirmed passing (8.79% <= 10%). Ad_183 cannot be funded or approved prior to the next flight as its secondary report remains pending (settles on 2026-05-13) past the May 8 cutoff. Scope_238 is ineligible, leaving no other viable placements."
+  }
+}
